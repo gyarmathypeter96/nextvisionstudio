@@ -1,18 +1,29 @@
 ---
-// "slim" renders a thin bottom bar that does not cover the page (used on the
-// Christmas landing page). The consent logic is identical for both variants.
-const { variant = "default" } = Astro.props as { variant?: "default" | "slim" };
+// "slim" renders a thin bottom bar that does not cover the page. "card" is a
+// clear, readable card for ad landing pages (used on the Christmas page), where
+// a thin bar was scrolled past without anyone answering it. The consent logic
+// is identical for every variant, and both buttons always carry equal weight.
+const { variant = "default" } = Astro.props as { variant?: "default" | "slim" | "card" };
 const slim = variant === "slim";
+const card = variant === "card";
 ---
 <aside
   id="cookie-preferences"
-  class:list={["cookie-consent", { "cookie-consent--slim": slim }]}
+  class:list={["cookie-consent", { "cookie-consent--slim": slim, "cookie-consent--card": card }]}
   aria-label="Cookie preferences"
   aria-live="polite"
   data-cookie-consent
   hidden
 >
-  {slim ? (
+  {card ? (
+    <div>
+      <strong>Can we measure this visit?</strong>
+      <p>
+        Optional cookies from Google, Meta and Microsoft Clarity show us which ads bring people to this page, so our ad budget goes where it works. Booking works the same either way. <a href="/privacy-policy/">Privacy policy</a>
+      </p>
+      <p class="cookie-consent__status" data-cookie-status role="status"></p>
+    </div>
+  ) : slim ? (
     <div>
       <p>
         <span class="cookie-consent__long">Optional cookies (Google Analytics &amp; Ads, Meta Pixel, Microsoft Clarity) help us see which ads bring visitors. The page and booking work either way.</span><span class="cookie-consent__short">Optional cookies (Google, Meta, Clarity) measure our ads.</span> <a href="/privacy-policy/">Privacy</a>
@@ -34,13 +45,13 @@ const slim = variant === "slim";
     <button
       type="button"
       data-cookie-essential
-    >Essential only</button>
+    >{card ? "No thanks" : "Essential only"}</button>
     <button
       type="button"
       class="cookie-consent__accept"
       data-cookie-accept
     >
-      {slim ? "Accept" : "Accept analytics"}
+      {card ? "Allow" : slim ? "Accept" : "Accept analytics"}
     </button>
   </div>
 </aside>
@@ -116,6 +127,10 @@ const slim = variant === "slim";
       }
     };
 
+    // Lets a page record the same choice from its own control, such as the
+    // optional measurement tick box in the Christmas booking form.
+    window.nvsSetCookieConsent = saveChoice;
+
     banner
       .querySelector("[data-cookie-essential]")
       ?.addEventListener("click", () => saveChoice(false));
@@ -152,7 +167,8 @@ const slim = variant === "slim";
     box-sizing: border-box;
   }
 
-  .cookie-consent[hidden] {
+  .cookie-consent[hidden],
+  .cookie-consent[data-tucked] {
     display: none;
   }
 
@@ -349,6 +365,94 @@ const slim = variant === "slim";
       min-height: 30px;
       padding: 0 10px;
       font-size: 11px;
+    }
+  }
+  /* Card variant: a readable bottom sheet on ad landing pages. Same choice,
+     same equal-weight buttons; it is simply large enough to be answered. */
+  .cookie-consent--card {
+    left: 50%;
+    right: auto;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    width: min(560px, calc(100vw - 24px));
+    translate: -50% 0;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 20px 20px 18px;
+    border: 1px solid #dfd7c7;
+    border-radius: 20px;
+    background: #fffdfa;
+    box-shadow: 0 18px 50px rgba(19, 45, 37, 0.28);
+    color: #23352c;
+    backdrop-filter: none;
+    font-family: inherit;
+  }
+
+  .cookie-consent--card strong {
+    color: #132d25;
+    font-size: 17px;
+  }
+
+  .cookie-consent--card p {
+    margin-top: 6px;
+    color: #44524a;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .cookie-consent--card a {
+    color: #742132;
+  }
+
+  .cookie-consent--card .cookie-consent__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .cookie-consent--card .cookie-consent__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .cookie-consent--card button,
+  .cookie-consent--card .cookie-consent__accept {
+    min-height: 46px;
+    border: 1.5px solid #23352c;
+    background: #fffdfa;
+    color: #23352c;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .cookie-consent--card button:focus-visible {
+    outline-color: #742132;
+  }
+
+  @media (max-width: 680px) {
+    .cookie-consent--card {
+      right: auto;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      width: calc(100vw - 20px);
+      padding: 16px 16px 14px;
+      gap: 12px;
+      border-radius: 18px;
+    }
+
+    .cookie-consent--card strong {
+      font-size: 16px;
+    }
+
+    .cookie-consent--card p {
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .cookie-consent--card button {
+      min-height: 44px;
+      font-size: 14px;
     }
   }
 </style>
