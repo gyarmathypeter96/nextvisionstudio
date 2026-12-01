@@ -17,11 +17,11 @@ A corporate video needs a quote for the whole production, not just a camera book
 
 Those rates are our filming prices, not an estimate of the entire Dublin market. For all current options, use the [Dublin videographer pricing guide](/how-much-does-a-videographer-cost-in-dublin/). For the actual service and examples, start with [corporate video production in Dublin](/corporate-video-production-dublin/).
 
-## Start with the job the film must do
+## Give each deliverable a line in the budget
 
 A customer needs to understand a service; a new employee needs to learn a process; a potential recruit wants to meet the team. These briefs can all use interviews, but the questions, supporting footage and review process are different.
 
-Write one sentence describing the intended viewer and the action you want them to take. Then decide where the film will appear. A website explanation can need a horizontal version, while supporting social clips need their own openings and captions. Our [guide to planning a business video](/blog/business-video-production-planning-dublin/) helps turn that decision into a shoot plan.
+List each finished file separately: the main website film, additional interview edits, captioned versions and any vertical clips. Ask which items the quote includes and which it prices separately. Give the producer the intended viewer and publishing date for each item so they can spot work you can trim or combine. Our [business video planning guide](/blog/business-video-production-planning-dublin/) explains what to put in the brief.
 
 ## What changes a corporate video quote?
 
@@ -41,11 +41,11 @@ The [VentSolve production project](/case-studies/ventsolve-content-production/) 
 
 The project page shows public work and production choices. Its client-specific fee is not published, and it is not a price promise for a similar-looking brief. You can also inspect the [SG Studios Dublin promotional project](/case-studies/sg-studios-dublin-podcast-studio-content/) to see another business introduction.
 
-## Would a monthly video package be a better fit?
+## What do two different briefs actually cost you in editing time?
 
-If you need a recurring batch of short social videos rather than one main corporate film, compare [monthly social media content production](/social-media-content-creation-dublin/). NextVision’s monthly video packages are €350 for 4, €550 for 8 or €750 for 12 short videos, all, including planning and a half day shoot. Posting and account management are separate.
+Consider two briefs with the same half day of filming. In one, a director answers three questions and those answers become a single website film. The other brief asks for the main film, two separately usable interviews and four captioned clips. The second version needs more selections, sequences, approvals and exports even if the camera is packed away at the same time.
 
-A corporate interview can sometimes be planned alongside [short-form video production](/short-form-video-production-dublin/), but the written proposal must list both sets of deliverables. Do not assume a monthly short-video package includes a long corporate film.
+Ask the producer to price the main film first, then show what each extra version adds to the quote. If the short videos will be an ongoing job, compare the separate [short-form production scope](/short-form-video-production-dublin/). If the budget also needs to cover scheduled publishing and account management, list the separate [monthly social media service](/social-media-content-creation-dublin/) as its own cost.
 
 ## What should you send for an accurate price?
 
