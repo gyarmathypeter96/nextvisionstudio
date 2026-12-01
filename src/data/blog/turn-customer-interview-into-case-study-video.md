@@ -30,3 +30,5 @@ In the [Perfect Clean advertising work](/case-studies/perfect-clean-video-advert
 Confirm the person’s name as it should appear, their role and the places the film may be used. Decide who checks factual details and who signs off the edit. If you want one main case study plus a series of snippets for sales or social, list those versions early. Each short clip needs enough context to make sense away from the long film.
 
 A [corporate video production](/corporate-video-production-dublin/) can include the interview, footage of the real work and a separate set of short versions. Share the customer story, who is willing to speak and what claims or material will need approval.
+
+A standalone [vertical edit](/short-form-video-production-dublin/) needs a little context near the start. If you also need approved [portraits or workplace photos](/photography-dublin/) for the case study page, confirm that use with the customer before the day.

@@ -30,3 +30,5 @@ The [Dublin videographer price guide](/how-much-does-a-videographer-cost-in-dubl
 State exactly what a viewer should understand from the first clip. If you want several clips, write one purpose for each. Give the editor two examples of the tone you like and explain what you like about them. “Open on the action and keep the labels simple” gives useful direction. “Make it viral” gives no clear way to approve the result.
 
 Send a representative sample, the output list and the date through [the NextVision enquiry form](/contact/#contact-form). You will get a more useful discussion about what can be done with the footage you already have.
+
+If the material is for a longer [company film or training video](/corporate-video-production-dublin/), include a complete sample of the speaker audio. If you want an ongoing arrangement that also covers publishing, make that a separate line and look at the [managed social packages](/social-media-content-creation-dublin/).

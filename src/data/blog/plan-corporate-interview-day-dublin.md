@@ -30,3 +30,5 @@ Leave time for footage that illustrates each answer. If someone describes how a 
 ## Write down what you expect to receive
 
 List the main film, standalone interviews, clips and captions separately. If a clip needs to make sense on its own, it may need a different opening from the main edit. Agree who reviews names, job titles and technical details, and who gives final approval. These choices drive the quote more reliably than the number of people alone. See the [corporate video budget guide](/blog/corporate-video-cost-dublin/) for the cost implications or [tell me what you need filmed](/corporate-video-production-dublin/#service-enquiry-form).
+
+If you need [short-form interview edits](/short-form-video-production-dublin/) alongside the main film, flag any lines the speaker should answer in a single sentence. Reserve a separate window for [business portraits](/photography-dublin/) if they are on the brief.

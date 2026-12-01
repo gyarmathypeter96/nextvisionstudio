@@ -32,3 +32,5 @@ In the [Collen Construction event film](/case-studies/collen-construction-harbou
 A main recap for LinkedIn, a version for a brand partner and a few small vertical cuts can use the same material differently. Set their order of priority and agree who approves the brand names, captions and the edit. The [event video pricing guide](/blog/event-videographer-prices-dublin/) explains why the number of final versions affects the proposal.
 
 If you are planning an event in Dublin, [send the venue and the intended deliverables](/event-videographer-dublin/#service-enquiry-form). Mention the key people, the visual details you already know about and the first place the film will appear.
+
+Agree the partner credits for [short vertical versions](/short-form-video-production-dublin/) before trimming the main film. The same list can guide a separately planned set of [event photographs](/photography-dublin/) for the partners’ press or social teams.

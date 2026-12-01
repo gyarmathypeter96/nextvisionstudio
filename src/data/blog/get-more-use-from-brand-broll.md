@@ -30,3 +30,5 @@ Think about vertical and horizontal use before deciding how much can be reused. 
 A main edit, a set of selected reusable clips and all raw footage are separate requests. Ask what is included and which material your team may reuse for future work. Be specific about confidential or internal scenes. A library for the sales team can be useful with less material if the clips are well chosen and approved.
 
 The [Collen case study](/case-studies/collen-construction-harbour-event-video/) shows how details around a location and the people involved can serve different finished pieces. If you want a durable library alongside a film, include it in your [corporate video brief](/corporate-video-production-dublin/) and check the [quote comparison guide](/blog/compare-business-video-quotes/) for the scope to put in writing.
+
+Tag clips recorded specifically for [vertical social edits](/short-form-video-production-dublin/) so editors can find them. Keep approved [brand photography](/photography-dublin/) in its own folder, where the team can see which website and campaign uses were agreed.

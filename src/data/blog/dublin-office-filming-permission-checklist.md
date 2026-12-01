@@ -30,3 +30,5 @@ If you need to show customer work or a product interface, prepare a safe example
 Put team interviews, office context and any step-by-step demonstration into different sections of the schedule. Some footage can serve several edits, but only if you have agreed the right people and permissions for each use. Give the editor a written list of anything that must stay out of the final film.
 
 The [corporate video service](/corporate-video-production-dublin/) covers interviews and training films, and the [commercial photography service](/photography-dublin/) can help plan stills as a separate deliverable. Send the proposed room, quiet hours, intended audience and your access contact when you [request a filming plan](/contact/#contact-form).
+
+If you plan [vertical social edits](/short-form-video-production-dublin/) as well, confirm they can use the same locations and people as the main film. Their use may be different from an internal video.

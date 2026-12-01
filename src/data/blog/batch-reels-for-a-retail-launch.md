@@ -30,3 +30,5 @@ If you have one staff member on camera, record their answers while the shop is q
 Give the directions video a place early in the week. Use the product demonstration once stock is ready. Save a personal introduction for a point where it supports a conversation about the shop. If a product sells out or an offer ends, you can postpone the relevant post without losing the rest of the batch.
 
 For a one-off launch, see [short-form video production in Dublin](/short-form-video-production-dublin/). If the range changes monthly and you also need help publishing, compare the [managed social media packages](/social-media-content-creation-dublin/). Tell me which items will be ready, when the shop is quiet and which video customers should see first.
+
+If your opening also needs a press pack or photographs of the new premises, add the [commercial photography deliverables](/photography-dublin/) to the brief.

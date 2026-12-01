@@ -30,3 +30,5 @@ Have brand files, name spellings and any required credits ready. A single person
 Make sure the filmmaker knows which moments the first release depends on. That may be the opening, one remark from an organiser and a view of people taking part. If the most important moment is at the end of the day, build the handover time from that point. Avoid promising a same-day version while the key part of the coverage is still in progress.
 
 The [event videography price guide](/blog/event-videographer-prices-dublin/) explains why delivery urgency can affect scope. For a date you are working towards, tell me the event hours, the first asset you need and who will review it through the [Dublin event video enquiry](/event-videographer-dublin/#service-enquiry-form).
+
+If the deadline also covers portrait clips for the next morning, agree the [short-form edits](/short-form-video-production-dublin/) separately. If the press team needs still images before any film is ready, plan a delivery window with the [photography service](/photography-dublin/).

@@ -30,3 +30,5 @@ Our [Collen Construction project in Malahide](/case-studies/collen-construction-
 A public LinkedIn edit, an internal progress record and a client update may have different permission and detail requirements. Agree the audiences before filming. If there are several outputs, write each one into the brief and identify who approves it. A small public edit is much easier to lift from the first review when sensitive details were already kept separate.
 
 For an individual film or a series, use the [corporate video page](/corporate-video-production-dublin/) to describe the milestone, access and intended audience. The [video quote checklist](/blog/compare-business-video-quotes/) is useful when comparing repeat visits and finished outputs across proposals.
+
+A run of [short progress clips](/short-form-video-production-dublin/) can give each milestone one subject. For [progress photography](/photography-dublin/), add the agreed vantage points and the level of detail the client wants in the images.

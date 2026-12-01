@@ -30,3 +30,5 @@ Our [Balbriggan Braces project](/case-studies/balbriggan-braces-dental-videos/) 
 Give a team member responsibility for the link and where it appears. A pre-visit clip can go in a confirmation message. A step-by-step explanation can sit on the relevant page. Ask your team if the video answers the question customers actually bring to them. Replace it when a repeated misunderstanding shows that the wording or sequence needs work.
 
 If you have a list of common customer questions, use the [technical video guide](/blog/explain-technical-service-short-video/) to turn them into short explanations, or [discuss an onboarding series](/corporate-video-production-dublin/#service-enquiry-form) if the clips need a shared structure and review.
+
+A set of [short standalone videos](/short-form-video-production-dublin/) suits narrow topics that need a quick answer. If the instructions also need [step-by-step stills](/photography-dublin/) for a handout, agree those pictures alongside the films.

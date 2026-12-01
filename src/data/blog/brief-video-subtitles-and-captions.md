@@ -30,3 +30,5 @@ Test the actual edit on a phone. Choose text size and contrast that hold up acro
 Listen to one pass with the picture out of mind. Then watch on mute. Check the names, the sense of the sentences and where the viewer can read the words without losing the action. Record exactly what needs changing in one set of feedback.
 
 If you are planning a set of explainers, put captions and review responsibilities in your [corporate video brief](/corporate-video-production-dublin/). For Reels and other vertical edits, see [short-form video production](/short-form-video-production-dublin/) and agree the format alongside the number of finished clips.
+
+If you need live talks captioned for publication after the day, put that in the [event video brief](/event-videographer-dublin/), alongside the speaker and replay requirements.

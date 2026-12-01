@@ -32,3 +32,5 @@ A separate [low-light event example from Red Line Events](/case-studies/red-line
 Write down the delivery format and how visible guest faces, branding and speeches are allowed to be. Ask the organiser to settle any questions about appearances and approvals before the event. Give the editor a clear sequence: where we are, what happened, and the details a person who was there would remember.
 
 For support planning a Dublin event, look through the [event videography service](/event-videographer-dublin/). If the first release has a fixed deadline, [send the venue, timings and required assets](/event-videographer-dublin/#service-enquiry-form) early so we can plan the coverage around them.
+
+If you need [short social edits](/short-form-video-production-dublin/) or [event stills](/photography-dublin/), flag those when walking the room. A single position that suits a wide recap may not work for a vertical clip or a group photo.

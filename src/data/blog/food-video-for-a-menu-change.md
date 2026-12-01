@@ -30,3 +30,5 @@ For [Buga Ramen in Alicante](/case-studies/buga-ramen-alicante-restaurant-video/
 Use the opening clip to introduce what is new. Give the next clip to a signature dish that will stay on the menu. Put prices and temporary availability in a place you can update when they change. That gives your most useful footage a life beyond the announcement.
 
 For a batch of food clips, take a look at [short-form video production](/short-form-video-production-dublin/). If you are filming near Dublin, send the menu, your preparation windows and any image requirements through [the filming enquiry form](/contact/#contact-form). The [commercial photography page](/photography-dublin/) explains how to scope still images alongside moving footage.
+
+If the kitchen wants a regular release around menu changes, ask whether the [monthly managed social service](/social-media-content-creation-dublin/) should also handle the publishing calendar.

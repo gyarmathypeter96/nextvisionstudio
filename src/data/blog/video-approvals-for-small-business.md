@@ -30,3 +30,5 @@ Distinguish a correction from a new request. Fixing a misspelt name and changing
 Ask who checks the final exports. Play the actual file, confirm the opening and closing, check the names and captions and make sure the frame works on the intended platform. Leave time to correct any genuine mistake without putting the publishing date at risk.
 
 For a multi-person decision, put names and deadlines in your [business video production plan](/blog/business-video-production-planning-dublin/). When you [ask about a corporate video](/corporate-video-production-dublin/#service-enquiry-form), tell me who will review the film and when the team needs a finished copy.
+
+For a [short-form series](/short-form-video-production-dublin/), agree whether you will review the first video before the rest. If your producer also handles the [social calendar](/social-media-content-creation-dublin/), leave time to approve captions and posting dates alongside the files.

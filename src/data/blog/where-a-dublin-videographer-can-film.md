@@ -30,3 +30,5 @@ If part of the story takes place outdoors, confirm the location contact, wind an
 Share an address, access times, parking or loading information and whether a second location is needed. A second site may require extra travel and setup, even when the map distance is small. A quote can account for that once the schedule and outputs are clear.
 
 See examples and planning advice for [Swords](/videographer-swords/), [Malahide](/videographer-malahide/) and [Balbriggan](/videographer-balbriggan/). The [North Dublin service-area guide](/areas/) can help you choose the right service before planning a location.
+
+The location can change with the format. A [corporate interview](/corporate-video-production-dublin/) needs a quiet place to hear someone speak. [Short-form video](/short-form-video-production-dublin/) often benefits from space to show a process close up. For [event video](/event-videographer-dublin/), check where a camera can work while the venue stays open.
