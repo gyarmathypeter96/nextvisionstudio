@@ -27,18 +27,18 @@ export const videoSeoPages: Record<string, VideoSeoPageData> = {
     showExamples: true,
     metaTitle: "Corporate Video Production Dublin | Business Films",
     metaDescription:
-      "Corporate video production in Dublin: service explainers, interviews and training films. See real VentSolve work, plan your deliverables and request a quote.",
+      "Book corporate video production in Dublin for interviews, service explainers and training films. See client work and request a proposal for your project.",
     eyebrow: "Videographer Dublin · corporate & business video",
     title: "Corporate & Business Video Production in Dublin",
     lead:
       "Corporate video production in Dublin for service explainers, interviews, customer stories and training. We plan the message, film your team and agree the main film and shorter edits before production.",
-    problemTitle: "Important information is often trapped in calls, documents and presentations.",
+    problemTitle: "What corporate videos can you commission?",
     problemText:
-      "A planned corporate video gives customers and staff a consistent explanation, delivered by the people who know the business best.",
+      "Commission a service film for your website, an interview with your team or customers, or a series for staff training. We agree who the videos are for, what you need delivered and who approves the edits before deciding how to film.",
     benefits: [
-      { title: "Explain the service", text: "Show the problem, process and value without relying on a long sales document." },
-      { title: "Build customer trust", text: "Use real people, locations and customer stories instead of generic stock footage." },
-      { title: "Reuse the production", text: "Create a main film, shorter campaign edits and internal versions from one shoot." },
+      { title: "Service and company films", text: "Show customers what your team does and how the work happens. A finished film can sit on your website or be used in a sales conversation." },
+      { title: "Interviews and customer stories", text: "Record the people who know the project. Build the edit around their answers, with footage from the workplace or project to put those answers into context." },
+      { title: "Onboarding and training videos", text: "Break a process into lessons staff can revisit. Agree which steps to demonstrate, who checks the instructions and whether the finished videos stay internal." },
     ],
     project: {
       title: "VentSolve",
