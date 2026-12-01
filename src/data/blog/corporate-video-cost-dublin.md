@@ -45,7 +45,7 @@ The project page shows public work and production choices. Its client-specific f
 
 Consider two briefs with the same half day of filming. In one, a director answers three questions and those answers become a single website film. The other brief asks for the main film, two separately usable interviews and four captioned clips. The second version needs more selections, sequences, approvals and exports even if the camera is packed away at the same time.
 
-Ask the producer to price the main film first, then show what each extra version adds to the quote. If the short videos will be an ongoing job, compare the separate [short-form production scope](/short-form-video-production-dublin/). It gives you a different deliverables list to put alongside the corporate quote.
+Ask the producer to price the main film first, then show what each extra version adds to the quote. If the short videos will be an ongoing job, compare the separate [short-form production scope](/short-form-video-production-dublin/). If the budget also needs to cover scheduled publishing and account management, list the separate [monthly social media service](/social-media-content-creation-dublin/) as its own cost.
 
 ## What should you send for an accurate price?
 
