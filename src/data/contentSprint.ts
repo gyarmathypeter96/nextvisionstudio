@@ -86,7 +86,7 @@ export const faq = [
   { q: "Do I need the whole morning free?", a: "No. We need you for 30 to 60 minutes. The rest of the time we film while your business runs as normal." },
   { q: "When do I get the videos?", a: "The first edited video within 48 hours of the shoot, and the full set of 8 videos and 8 photos within 7 days." },
   { q: "Can I use the videos in ads?", a: "Yes. They are yours to post and to use in Facebook, Instagram, TikTok and Google ads." },
-  { q: "How do I pay?", a: "€200 holds your morning once you've approved the plan. The other €490 is due after you've watched your videos." },
+  { q: "How do I pay?", a: "€200 holds your morning once you've approved the plan. The other €490 is due after you've watched your videos. €690 is the full price, nothing is added on top." },
   { q: "What if I want this every month?", a: "Ask on the call. We'll quote a monthly plan with the same shoot-and-plan approach." },
 ];
 
@@ -106,15 +106,16 @@ export const spotlight = {
   href: "/case-studies/sg-studios-dublin-podcast-studio-content/",
 };
 
-// Comparison table. Columns: doing it yourself, a monthly retainer, the sprint.
+// Comparison table. Columns: doing it yourself, a typical agency retainer
+// (not NextVision's own monthly plan), the sprint.
 export const comparison = {
-  columns: ["Filming it yourself", "Monthly retainer", "Content Sprint"],
+  columns: ["Filming it yourself", "Typical agency retainer", "Content Sprint"],
   rows: [
     { label: "Cost", cells: ["Your evenings", "A monthly fee, often with a minimum term", `€${sprint.price}, once`] },
     { label: "Plan for the month", cells: ["Up to you", "Usually", "Agreed before we film"] },
     { label: "Edited, subtitles, music", cells: ["If you find the time", "Yes", "Yes"] },
     { label: "Ready to post", cells: ["Whenever it gets done", "Spread over the month", `All ${sprint.videos + sprint.photos} posts within 7 days`] },
-    { label: "Commitment", cells: ["None", "Contract", "One morning"] },
+    { label: "Commitment", cells: ["None", "Often a minimum term", "One morning"] },
   ],
 };
 
@@ -133,8 +134,9 @@ export const fit = {
 };
 
 export const proof = [
-  { value: "816,122+", label: "views on videos we've made for clients" },
-  { value: "816+", label: "pieces of content published" },
+  // Same figures as the home page stats (src/components/Stats.astro).
+  { value: "1,000,000+", label: "views on videos we've made for clients" },
+  { value: "1,000+", label: "pieces of content published" },
 ];
 
 // Same Irish client set and assets as the home page logo rail.

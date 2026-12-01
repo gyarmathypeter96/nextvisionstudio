@@ -12,6 +12,9 @@
   --purple: #9239ff;
   --lime: #ccff59;
   --grad: linear-gradient(100deg, #8930f8 5%, #de36db 60%, #ffb753);
+  /* Deeper stops of the same gradient for anything with white text on it:
+     every stop keeps white text above 5:1 (WCAG AA). */
+  --grad-action: linear-gradient(100deg, #7c3aed 5%, #b02aa8 60%, #c2410c);
   --display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
   --body: 'Manrope', Arial, sans-serif;
   --pad: clamp(20px, 5vw, 80px);
@@ -34,7 +37,7 @@
 
 /* Buttons */
 .cs-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 100px; border: 1px solid transparent; font: 800 14px/1 var(--body); letter-spacing: .01em; text-decoration: none; white-space: nowrap; transition: transform .2s, background .2s, color .2s; }
-.cs-btn--primary { background: var(--grad); color: #fff; }
+.cs-btn--primary { background: var(--grad-action); color: #fff; }
 .cs-btn--primary:hover { transform: translateY(-2px); }
 .cs-btn--ghost { border-color: currentColor; color: inherit; }
 .cs-btn--ghost:hover { background: var(--white); color: var(--black); }
@@ -133,7 +136,7 @@
 .cs-calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(5px, .6vw, 9px); }
 .cs-calendar__day { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); padding-bottom: 2px; }
 .cs-calendar__blank, .cs-calendar__date, .cs-calendar__post { aspect-ratio: 1; border-radius: 9px; }
-.cs-calendar__date { display: grid; place-items: start; padding: 6px 8px; background: #191917; font-size: 12px; font-weight: 700; color: #6f6f69; }
+.cs-calendar__date { display: grid; place-items: start; padding: 6px 8px; background: #191917; font-size: 12px; font-weight: 700; color: #8f8f88; }
 .cs .cs-calendar__post { position: relative; padding: 0; overflow: hidden; border: 3px solid; }
 .cs .cs-calendar__post--video { border-color: var(--purple); }
 .cs .cs-calendar__post--photo { border-color: var(--lime); }
@@ -178,7 +181,7 @@
 .cs-split p:first-child { background: var(--purple); color: #fff; }
 .cs-split p:last-child { background: #e3e3dc; }
 .cs-split strong { font: 900 26px/1 var(--display); }
-.cs-split span { font-size: 13px; font-weight: 700; opacity: .8; }
+.cs-split span { font-size: 13px; font-weight: 700; }
 .cs .cs-promises { display: grid; gap: 12px; margin: 26px 0; }
 .cs-promises li { position: relative; padding-left: 30px; font-size: 15px; font-weight: 700; line-height: 1.4; }
 .cs-promises li::before { content: ""; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: var(--black); }
@@ -218,7 +221,7 @@
 .cs-form { padding: clamp(18px, 2.4vw, 32px); border-radius: 24px; background: #fff; border: 1px solid #deded6; }
 .cs-form__trap { position: absolute; left: -9999px; }
 .cs-form__tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 24px; }
-.cs-form__tabs li { padding: 12px 0 0; border-top: 3px solid #e3e3dc; font-size: 13px; font-weight: 800; color: #8b8b84; }
+.cs-form__tabs li { padding: 12px 0 0; border-top: 3px solid #e3e3dc; font-size: 13px; font-weight: 800; color: #6b6b65; }
 .cs-form__tabs li[aria-current="step"] { border-color: var(--purple); color: var(--black); }
 .cs-form__tabs li.is-done { border-color: var(--black); color: var(--black); }
 .cs-form__step { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -278,7 +281,7 @@
 .cs-end__small { font-size: 13px; color: var(--muted); }
 
 /* Announcement bar: the early booking bonus with a live countdown */
-.cs-announce { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 14px; padding: 10px var(--pad); background: var(--grad); color: #fff; font-size: 14px; text-align: center; }
+.cs-announce { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 14px; padding: 10px var(--pad); background: var(--grad-action); color: #fff; font-size: 14px; text-align: center; }
 .cs-announce strong { font-weight: 800; }
 .cs-announce__time { padding: 3px 10px; border-radius: 100px; background: rgba(0, 0, 0, .28); font-weight: 800; font-variant-numeric: tabular-nums; }
 .cs-announce__time:empty { display: none; }
@@ -296,8 +299,10 @@
 /* Hero morning pills */
 .cs-mornings { display: grid; gap: 10px; }
 .cs-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.cs-pill { padding: 6px 11px; border-radius: 100px; border: 1px solid rgba(204, 255, 89, .45); color: var(--lime); font-size: 13px; font-weight: 800; }
-.cs-pill--taken { border-color: var(--line); color: #6f6f69; text-decoration: line-through; }
+.cs-pill { display: block; padding: 6px 11px; border-radius: 100px; border: 1px solid rgba(204, 255, 89, .45); color: var(--lime); font-size: 13px; font-weight: 800; text-decoration: none; transition: background .2s, color .2s; }
+a.cs-pill:hover, a.cs-pill.is-picked { background: var(--lime); color: var(--black); }
+.cs-pill--taken { border-color: var(--line); color: #8a8a83; text-decoration: line-through; }
+.cs-form__picked { margin-bottom: 18px; padding: 12px 16px; border-radius: 14px; background: var(--lime); color: var(--black); font-size: 14px; font-weight: 700; line-height: 1.45; }
 
 /* Sound familiar? */
 .cs-pain { padding: clamp(90px, 11vw, 160px) var(--pad); border-top: 1px solid var(--line); }

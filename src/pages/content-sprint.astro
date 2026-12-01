@@ -29,9 +29,10 @@ const availability = fullyBooked
     ? `${shootMornings.length} shoot mornings in ${sprint.month}`
     : `${openMornings.length} of ${shootMornings.length} ${sprint.month} mornings left`;
 
-// Next month's example posting plan; the browser rebuilds it for its own date.
+// Example posting plan for the month after the shoots, so no post is ever
+// planned before the morning it is filmed.
 const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-const plan = buildPlan();
+const plan = buildPlan(shootMornings);
 const firstPost = plan.days.find((day) => day.item)!;
 const media = "/images/content-sprint/";
 const loops = "/videos/content-sprint/";
@@ -85,8 +86,12 @@ const loops = "/videos/content-sprint/";
                 {shootMornings.map((morning) => {
                   const when = asDate(morning.date);
                   return (
-                    <li class:list={["cs-pill", { "cs-pill--taken": morning.booked }]}>
-                      {chipDay.format(when)} {dayNumber.format(when)}<span class="visually-hidden">{morning.booked ? ", booked" : ", open"}</span>
+                    <li>
+                      {morning.booked ? (
+                        <span class="cs-pill cs-pill--taken">{chipDay.format(when)} {dayNumber.format(when)}<span class="visually-hidden">, booked</span></span>
+                      ) : (
+                        <a class="cs-pill" href="#book" data-pick-date={longDate.format(when)} aria-label={`Choose ${longDate.format(when)}`}>{chipDay.format(when)} {dayNumber.format(when)}</a>
+                      )}
                     </li>
                   );
                 })}
@@ -103,7 +108,7 @@ const loops = "/videos/content-sprint/";
             <span class="cs-trust__stars" aria-hidden="true">★★★★★</span>
             <span><strong>{GOOGLE_RATING.value}</strong> on Google</span>
             <span class="cs-trust__sep" aria-hidden="true"></span>
-            <span><strong>{proof[0].value}</strong> views for Irish clients</span>
+            <span><strong>{proof[0].value}</strong> views on client videos</span>
           </a>
         </div>
 
@@ -196,7 +201,7 @@ const loops = "/videos/content-sprint/";
       <section class="cs-plan" aria-labelledby="cs-plan-title" data-plan>
         <div class="cs-plan__copy">
           <h2 id="cs-plan-title">Your <span data-plan-month>{plan.monthName}</span>, planned before we film.</h2>
-          <p>8 videos and 8 photos, spread across the month, captions written.</p>
+          <p>We film in {sprint.month}. Your 8 videos and 8 photos go out across {plan.monthName}, captions written.</p>
           <ul class="cs-legend">
             <li class="cs-legend__video">Video</li>
             <li class="cs-legend__photo">Photo</li>
@@ -354,6 +359,7 @@ const loops = "/videos/content-sprint/";
 
           <fieldset class="cs-form__step" data-step-panel="0">
             <legend class="visually-hidden">Your business</legend>
+            <p class="cs-form__picked" data-picked hidden></p>
             <div class="cs-form__grid">
               <label>First name<input name="name" autocomplete="given-name" required maxlength="150" placeholder="Aoife" /></label>
               <label>Business name<input name="business_name" autocomplete="organization" required maxlength="150" placeholder="Harbour Café" /></label>
@@ -425,7 +431,7 @@ const loops = "/videos/content-sprint/";
         <h2 id="cs-end-title" class="cs-end__line">Ready for a month of posts?</h2>
         <p class="cs-end__offer">One morning, 8 videos and 8 photos for €{sprint.price}.</p>
         <a class="cs-btn cs-btn--primary" href="#book">{fullyBooked ? `Request a ${sprint.nextMonth} morning` : "Choose a morning"}</a>
-        <p class="cs-end__small">Prices exclude VAT where it applies.</p>
+        <p class="cs-end__small">€{sprint.price} is the full price. Nothing is added on top.</p>
       </section>
     </main>
 

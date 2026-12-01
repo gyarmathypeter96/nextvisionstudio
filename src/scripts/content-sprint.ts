@@ -2,8 +2,6 @@
 // loops that only play on screen, the posting-plan picker, the video player,
 // the three-step request form and the mobile action bar. Form submission
 // itself is handled by LeadAttribution.astro (CRM receipt and generate_lead).
-import { buildPlan } from "./content-sprint-plan";
-
 const root = document.querySelector<HTMLElement>("[data-sprint]");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wide = window.matchMedia("(min-width: 901px)");
@@ -84,62 +82,12 @@ function setupMorning() {
   update();
 }
 
-// Posting plan: rebuilt for the visitor's own date so it always shows next
-// month; choosing a day shows which video or photo goes out and why.
+// Posting plan: choosing a day shows which video or photo goes out and why.
 function setupPlan() {
-  const section = root!.querySelector<HTMLElement>("[data-plan]");
   const grid = root!.querySelector<HTMLElement>("[data-plan-grid]");
   const detail = root!.querySelector<HTMLElement>("[data-plan-detail]");
-  if (!section || !grid || !detail) return;
+  if (!grid || !detail) return;
   const [when, what, why] = [".cs-plan__when", ".cs-plan__what", ".cs-plan__why"].map((s) => detail.querySelector<HTMLElement>(s)!);
-
-  const plan = buildPlan(new Date());
-  const label = root!.querySelector<HTMLElement>("[data-plan-label]");
-  if (label && label.textContent !== plan.label) {
-    label.textContent = plan.label;
-    section.querySelectorAll<HTMLElement>("[data-plan-month]").forEach((node) => { node.textContent = plan.monthName; });
-    grid.setAttribute("aria-label", `Example posting plan for ${plan.label}`);
-    grid.querySelectorAll(".cs-calendar__blank, .cs-calendar__date, .cs-calendar__post").forEach((cell) => cell.remove());
-    for (let i = 0; i < plan.leadingBlanks; i++) {
-      const blank = document.createElement("span");
-      blank.className = "cs-calendar__blank";
-      blank.setAttribute("aria-hidden", "true");
-      grid.append(blank);
-    }
-    let first = true;
-    for (const day of plan.days) {
-      if (!day.item) {
-        const cell = document.createElement("span");
-        cell.className = "cs-calendar__date";
-        cell.setAttribute("aria-hidden", "true");
-        cell.textContent = String(day.day);
-        grid.append(cell);
-        continue;
-      }
-      const kind = day.item.kind === "video" ? "Video" : "Photo";
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = `cs-calendar__post cs-calendar__post--${day.item.kind}`;
-      button.setAttribute("aria-pressed", String(first));
-      button.dataset.postWhen = `${day.weekday} ${day.day} ${plan.monthName} · ${kind}`;
-      button.dataset.postWhat = day.item.title;
-      button.dataset.postWhy = day.item.why;
-      button.setAttribute("aria-label", `${day.weekday} ${day.day}: ${day.item.kind} — ${day.item.title}`);
-      const image = document.createElement("img");
-      Object.assign(image, { src: day.item.image, alt: "", loading: "lazy", decoding: "async", width: 540, height: 960 });
-      const number = document.createElement("span");
-      number.className = "cs-calendar__num";
-      number.textContent = String(day.day);
-      button.append(image, number);
-      grid.append(button);
-      if (first) {
-        when.textContent = button.dataset.postWhen;
-        what.textContent = day.item.title;
-        why.textContent = day.item.why;
-        first = false;
-      }
-    }
-  }
 
   grid.addEventListener("click", (event) => {
     const post = (event.target as HTMLElement).closest<HTMLButtonElement>(".cs-calendar__post");
@@ -231,6 +179,29 @@ function setupForm() {
     if (valid(panels[current])) show(Math.min(current + 1, panels.length - 1));
   }));
   form.querySelectorAll<HTMLButtonElement>("[data-back]").forEach((button) => button.addEventListener("click", () => show(Math.max(current - 1, 0))));
+
+  // Open mornings in the hero are links to the form that also choose that
+  // morning, so the date step is already filled in when the visitor gets there.
+  const picked = form.querySelector<HTMLElement>("[data-picked]");
+  const pills = [...root!.querySelectorAll<HTMLAnchorElement>("[data-pick-date]")];
+  const markPicked = (value: string) => {
+    pills.forEach((pill) => pill.classList.toggle("is-picked", pill.dataset.pickDate === value));
+    if (!picked) return;
+    const isMorning = pills.some((pill) => pill.dataset.pickDate === value);
+    picked.hidden = !isMorning;
+    picked.textContent = isMorning ? `Morning chosen: ${value}. Add your details, then check the date.` : "";
+  };
+  pills.forEach((pill) => pill.addEventListener("click", () => {
+    const value = pill.dataset.pickDate!;
+    const radio = [...form.querySelectorAll<HTMLInputElement>('input[name="preferred_date"]')].find((input) => input.value === value);
+    if (!radio || radio.disabled) return;
+    radio.checked = true;
+    markPicked(value);
+  }));
+  form.addEventListener("change", (event) => {
+    const input = event.target as HTMLInputElement;
+    if (input.name === "preferred_date") markPicked(input.value);
+  });
 
   // Runs before LeadAttribution's submit handler on the form itself.
   document.addEventListener("submit", (event) => {

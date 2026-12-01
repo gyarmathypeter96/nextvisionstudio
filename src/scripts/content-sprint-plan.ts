@@ -1,7 +1,7 @@
-// Example posting plan for the month after "now": 8 videos and 8 photos on
-// varied days. Used at build time and again in the browser, so the calendar
-// always shows next month (in December it shows January, and so on).
-import { sprintVideos, sprintPhotos } from "../data/contentSprint";
+// Example posting plan: 8 videos and 8 photos on varied days of the month
+// after the first shoot morning (January shoots post in February), so the
+// calendar never plans a post before the morning it is filmed.
+import { sprintVideos, sprintPhotos, type ShootMorning } from "../data/contentSprint";
 
 export interface PlanItem {
   kind: "video" | "photo";
@@ -32,12 +32,10 @@ const schedule: [number, "video" | "photo", number][] = [
   [23, "video", 6], [24, "photo", 6], [26, "video", 7], [28, "photo", 7],
 ];
 
-export function buildPlan(now = new Date()): PostingPlan {
-  const dublin = new Intl.DateTimeFormat("en-IE", { year: "numeric", month: "numeric", timeZone: "Europe/Dublin" })
-    .formatToParts(now);
-  const year = Number(dublin.find((part) => part.type === "year")?.value);
-  const month = Number(dublin.find((part) => part.type === "month")?.value); // 1-12, current
-  const first = new Date(Date.UTC(month === 12 ? year + 1 : year, month % 12, 1, 12));
+export function buildPlan(mornings: ShootMorning[]): PostingPlan {
+  const firstShoot = mornings.map((morning) => morning.date).sort()[0];
+  const [year, month] = firstShoot.split("-").map(Number); // month 1-12 of the shoots
+  const first = new Date(Date.UTC(year, month, 1, 12)); // first day of the month after
   const daysInMonth = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0, 12)).getUTCDate();
   const monthName = new Intl.DateTimeFormat("en-IE", { month: "long", timeZone: "UTC" }).format(first);
   const weekdayName = new Intl.DateTimeFormat("en-IE", { weekday: "long", timeZone: "UTC" });
