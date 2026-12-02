@@ -243,7 +243,7 @@ renderScroll();
 // The same six labels also allow a direct jump, with no extra controls or copy.
 document.querySelectorAll('[data-goto-step]').forEach(button => button.addEventListener('click', () => {
   const start = workflow.getBoundingClientRect().top + scrollY;
-  const distance = Math.max(0, workflow.offsetHeight - innerHeight);
+  const distance = Math.max(0, workflow.offsetHeight - workflowStage.clientHeight);
   window.scrollTo({ top: start + distance * Number(button.dataset.gotoStep) / (slides.length - 1), behavior: reducedMotion.matches ? 'auto' : 'smooth' });
 }));
 
