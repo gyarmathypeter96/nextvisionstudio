@@ -1,4 +1,4 @@
-// Content Sprint landing page behaviour: the scroll-driven shoot clock, video
+// Content Express landing page behaviour: the scroll-driven shoot clock, video
 // loops that only play on screen, the posting-plan picker, the video player,
 // the three-step request form and the mobile action bar. Form submission
 // itself is handled by LeadAttribution.astro (CRM receipt and generate_lead).
@@ -14,7 +14,6 @@ if (root) {
   setupForm();
   setupBar();
   setupPain();
-  hideExpiredBonus();
 }
 
 // Loops load and play only while on screen, so the page stays light.
@@ -254,24 +253,4 @@ function setupPain() {
     observer.disconnect();
   }, { threshold: 0.45 });
   observer.observe(pain);
-}
-
-// The build bakes the bonus in; remove it in the browser once it has expired,
-// and keep the countdown in the announcement bar current to the minute.
-function hideExpiredBonus() {
-  const bonuses = [...root!.querySelectorAll<HTMLElement>("[data-bonus]")];
-  const tick = () => {
-    for (const bonus of bonuses) {
-      const left = Date.parse(bonus.dataset.until || "") - Date.now();
-      if (!(left > 0)) { bonus.remove(); continue; }
-      const timer = bonus.querySelector<HTMLElement>("[data-countdown]");
-      if (!timer) continue;
-      const days = Math.floor(left / 86_400_000);
-      const hours = Math.floor((left % 86_400_000) / 3_600_000);
-      const minutes = Math.floor((left % 3_600_000) / 60_000);
-      timer.textContent = days > 0 ? `${days}d ${hours}h left` : `${hours}h ${minutes}m left`;
-    }
-  };
-  tick();
-  if (bonuses.some((bonus) => bonus.querySelector("[data-countdown]"))) window.setInterval(tick, 30_000);
 }

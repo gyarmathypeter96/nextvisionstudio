@@ -1,4 +1,4 @@
-// Content Sprint landing page (/content-sprint/). Everything the owner may need
+// Content Express landing page (/content-express/). Everything the owner may need
 // to change week to week lives here: price, deposit, shoot mornings and which
 // of them are taken. Mark a morning `booked: true` the day its deposit lands.
 // When every morning is booked the page switches to "fully booked" and the
@@ -12,12 +12,11 @@ export const sprint = {
   nextMonth: "February",
   videos: 8,
   photos: 8,
-  // Early booking bonus, shown until the end of this date (Dublin time).
-  bonus: {
-    until: "2026-12-12T23:59:59Z",
-    untilLabel: "12 December",
-    text: "4 extra videos, 12 in total",
-  },
+  // What the same work costs booked separately in Dublin. Basis: published
+  // Dublin rates in docs/arak-es-versenyhelyzet-2026-11.md (half-day crew
+  // from €950 + VAT, social video edits €150–250 each): €950 + 8 × €150.
+  dublinValue: "€2,000+",
+  dublinValueBasis: "Dublin value based on published rates for a half-day film crew (from €950) and social video edits (from €150 each), before photos.",
 };
 
 export interface ShootMorning {
@@ -65,7 +64,7 @@ export const shootSteps = [
   { at: 30, time: "09:30", title: "You on camera", text: "30 to 60 minutes with the lines we planned together. We prompt you, so nothing needs learning." },
   { at: 90, time: "10:30", title: "Your work", text: "Your service, products and process, filmed while you get on with the day." },
   { at: 150, time: "11:30", title: "Details and space", text: "Close-ups, the room and the 8 photos." },
-  { at: 210, time: "12:30", title: "Customers and wrap", text: "Atmosphere where it suits. The first edited video reaches you within 48 hours." },
+  { at: 210, time: "12:30", title: "Customers and wrap", text: "Atmosphere where it suits. Your whole month of content reaches you within 72 hours." },
 ];
 
 // Shown under the four "What €690 covers" tiles (videos, photos, plan, morning).
@@ -84,7 +83,8 @@ export const promises = [
 export const faq = [
   { q: "Do I have to be on camera?", a: "No. Some businesses use one person on camera, others only show hands, products and the team. We plan it around what you're comfortable with." },
   { q: "Do I need the whole morning free?", a: "No. We need you for 30 to 60 minutes. The rest of the time we film while your business runs as normal." },
-  { q: "When do I get the videos?", a: "The first edited video within 48 hours of the shoot, and the full set of 8 videos and 8 photos within 7 days." },
+  { q: "When do I get the videos?", a: "Within 72 hours of the shoot: all 8 videos, 8 photos, 8 captions and your 31-day posting calendar as a PDF." },
+  { q: "How long are the videos?", a: "15 to 30 seconds each, filmed vertically for Reels, TikTok and Shorts." },
   { q: "Can I use the videos in ads?", a: "Yes. They are yours to post and to use in Facebook, Instagram, TikTok and Google ads." },
   { q: "How do I pay?", a: "€200 holds your morning once you've approved the plan. The other €490 is due after you've watched your videos. €690 is the full price, nothing is added on top." },
   { q: "What if I want this every month?", a: "Ask on the call. We'll quote a monthly plan with the same shoot-and-plan approach." },
@@ -107,14 +107,14 @@ export const spotlight = {
 };
 
 // Comparison table. Columns: doing it yourself, a typical agency retainer
-// (not NextVision's own monthly plan), the sprint.
+// (not NextVision's own monthly plan), Content Express.
 export const comparison = {
-  columns: ["Filming it yourself", "Typical agency retainer", "Content Sprint"],
+  columns: ["Filming it yourself", "Typical agency retainer", "Content Express"],
   rows: [
     { label: "Cost", cells: ["Your evenings", "A monthly fee, often with a minimum term", `€${sprint.price}, once`] },
     { label: "Plan for the month", cells: ["Up to you", "Usually", "Agreed before we film"] },
     { label: "Edited, subtitles, music", cells: ["If you find the time", "Yes", "Yes"] },
-    { label: "Ready to post", cells: ["Whenever it gets done", "Spread over the month", `All ${sprint.videos + sprint.photos} posts within 7 days`] },
+    { label: "Ready to post", cells: ["Whenever it gets done", "Spread over the month", `All ${sprint.videos + sprint.photos} posts within 72 hours`] },
     { label: "Commitment", cells: ["None", "Often a minimum term", "One morning"] },
   ],
 };
