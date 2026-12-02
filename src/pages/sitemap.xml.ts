@@ -10,7 +10,7 @@ import { SITE_URL } from "../config/site";
 const noindexRoutes = new Set([
   "404/",
   "christmas-photoshoot/",
-  "content-sprint/",
+  "content-express/",
   "quotesend/",
   "tracking-preferences/",
   "videography-dublin/",

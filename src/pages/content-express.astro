@@ -10,11 +10,10 @@ import {
 import { buildPlan } from "../scripts/content-sprint-plan";
 import "../styles/content-sprint.css";
 
-// Ad landing page for the Content Sprint offer. Not for organic search.
+// Ad landing page for the Content Express offer. Not for organic search.
 const openMornings = shootMornings.filter((morning) => !morning.booked);
 const fullyBooked = openMornings.length === 0;
 const balance = sprint.price - sprint.deposit;
-const bonusActive = new Date() < new Date(sprint.bonus.until);
 
 const longDate = new Intl.DateTimeFormat("en-IE", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Dublin" });
 const chipDay = new Intl.DateTimeFormat("en-IE", { weekday: "short", timeZone: "Europe/Dublin" });
@@ -39,9 +38,9 @@ const loops = "/videos/content-sprint/";
 ---
 
 <BaseLayout
-  title="Content Sprint: 8 videos and 8 photos from one morning | NextVision Studio"
-  description={`One morning at your Dublin business becomes 8 ready-to-post videos and 8 edited photos, with a 4-week posting plan. €${sprint.price}, €${sprint.deposit} deposit.`}
-  canonical="https://www.nextvisionstudio.com/content-sprint/"
+  title="Content Express: a month of content in 72 hours | NextVision Studio"
+  description={`One morning at your Dublin business becomes ${sprint.videos} vertical videos and ${sprint.photos} edited photos within 72 hours, with captions and a 31-day posting calendar free. €${sprint.price}, €${sprint.deposit} deposit.`}
+  canonical="https://www.nextvisionstudio.com/content-express/"
   ogImage="/images/content-sprint/montage-poster.webp"
   preloadImage="/images/content-sprint/montage-poster.webp"
   noindex
@@ -50,12 +49,7 @@ const loops = "/videos/content-sprint/";
   cookieVariant="slim"
 >
   <div class="cs" data-sprint data-fully-booked={fullyBooked ? "true" : "false"}>
-    {bonusActive && !fullyBooked && (
-      <p class="cs-announce" data-bonus data-until={sprint.bonus.until}>
-        <span><strong>Book by {sprint.bonus.untilLabel}:</strong> {sprint.bonus.text}.</span>
-        <span class="cs-announce__time" data-countdown></span>
-      </p>
-    )}
+    <p class="cs-announce"><strong>Content Express:</strong> one morning shoot, a whole month of content in 72 hours.</p>
     <header class="cs-top">
       <a class="cs-top__logo" href="/" aria-label="NextVision Studio home">
         <img src="/images/brand/nextvision-studio-logo.webp" width="500" height="500" alt="" decoding="async" />
@@ -76,10 +70,13 @@ const loops = "/videos/content-sprint/";
       <section class="cs-hero" aria-labelledby="cs-title">
         <div class="cs-hero__copy">
           <h1 id="cs-title"><span>One morning.</span> <span>8 videos.</span> <span>8 photos.</span></h1>
-          <p class="cs-hero__lede">A month of posts, filmed at your business in Dublin.</p>
+          <p class="cs-hero__lede">A whole month of content in 72 hours, filmed at your business in Dublin.</p>
 
           <div class="cs-offer">
-            <p class="cs-offer__price">€{sprint.price}</p>
+            <div class="cs-offer__price-wrap">
+              <p class="cs-offer__price">€{sprint.price}</p>
+              <p class="cs-offer__value">Dublin value {sprint.dublinValue}</p>
+            </div>
             <div class="cs-mornings">
               <p class:list={["cs-status", { "cs-status--full": fullyBooked }]}><span class="cs-status__dot" aria-hidden="true"></span>{availability}</p>
               <ul class="cs-pills" aria-label={`Shoot mornings in ${sprint.month}`}>
@@ -121,7 +118,7 @@ const loops = "/videos/content-sprint/";
           <div class="cs-phone">
             <video src={`${loops}montage.mp4`} poster={`${media}montage-poster.webp`} autoplay muted loop playsinline preload="metadata" aria-label="Clips from 8 videos filmed for NextVision clients"></video>
           </div>
-          <p class="cs-chip cs-chip--a"><span aria-hidden="true">▶</span> First video in 48 hours</p>
+          <p class="cs-chip cs-chip--a"><span aria-hidden="true">▶</span> Everything in 72 hours</p>
           <p class="cs-chip cs-chip--b">Captions written for you</p>
           <figcaption>Cut from real NextVision client videos</figcaption>
         </figure>
@@ -263,7 +260,7 @@ const loops = "/videos/content-sprint/";
                 {["01", "04", "07", "02"].map((id) => <img src={`${media}poster-${id}.webp`} width="540" height="960" alt="" loading="lazy" decoding="async" />)}
               </div>
               <h3>{sprint.videos} vertical videos</h3>
-              <p>20 to 60 seconds each, edited with subtitles and music.</p>
+              <p>15 to 30 seconds each, edited with subtitles and music.</p>
             </article>
             <article class="cs-tile cs-tile--photos">
               <div class="cs-tile__grid" aria-hidden="true">
@@ -273,9 +270,9 @@ const loops = "/videos/content-sprint/";
               <p>For your website, Google profile and posts.</p>
             </article>
             <article class="cs-tile cs-tile--plan">
-              <p class="cs-tile__big">4 weeks</p>
-              <h3>Posting plan and captions</h3>
-              <p>Agreed with you before we film, with a caption for every video.</p>
+              <p class="cs-tile__big">31 days</p>
+              <h3>Free: posting calendar and captions</h3>
+              <p>A 31-day posting calendar as a PDF and {sprint.videos} ready-to-post captions, at no extra cost.</p>
             </article>
             <article class="cs-tile cs-tile--time">
               <p class="cs-tile__big">09–13</p>
@@ -290,6 +287,7 @@ const loops = "/videos/content-sprint/";
 
         <aside class="cs-ticket" aria-label="Price and payment">
           <p class="cs-ticket__price">€{sprint.price}</p>
+          <p class="cs-ticket__value">Dublin value {sprint.dublinValue}</p>
           <p class="cs-ticket__per">{sprint.videos + sprint.photos} posts, about €{Math.round(sprint.price / (sprint.videos + sprint.photos))} each</p>
           <div class="cs-split">
             <p style={`flex:${sprint.deposit}`}><strong>€{sprint.deposit}</strong><span>to book</span></p>
@@ -297,6 +295,7 @@ const loops = "/videos/content-sprint/";
           </div>
           <ul class="cs-promises">{promises.map((promise) => <li>{promise}</li>)}</ul>
           <a class="cs-btn cs-btn--primary cs-btn--wide" href="#book">{fullyBooked ? `Request a ${sprint.nextMonth} morning` : "Choose a morning"}</a>
+          <p class="cs-ticket__basis">{sprint.dublinValueBasis}</p>
         </aside>
       </section>
 
@@ -309,7 +308,7 @@ const loops = "/videos/content-sprint/";
         </div>
       </section>
 
-      <section class="cs-fit" aria-label="Who the Content Sprint is for">
+      <section class="cs-fit" aria-label="Who Content Express is for">
         <div class="cs-fit__col cs-fit__col--yes">
           <h2>Made for</h2>
           <ul>{fit.yes.map((item) => <li>{item}</li>)}</ul>
@@ -331,7 +330,6 @@ const loops = "/videos/content-sprint/";
           <div class:list={["cs-seats", { "cs-seats--full": fullyBooked }]}>
             <p class="cs-seats__big">{fullyBooked ? "Fully booked" : allOpen ? `${shootMornings.length} mornings in ${sprint.month}` : `${openMornings.length} of ${shootMornings.length} left`}</p>
             <p>{fullyBooked ? `Request now and get the first free ${sprint.nextMonth} morning.` : "One business per morning."}</p>
-            {bonusActive && !fullyBooked && <p class="cs-seats__bonus" data-bonus data-until={sprint.bonus.until}>Book by {sprint.bonus.untilLabel}: {sprint.bonus.text}.</p>}
           </div>
           <ol class="cs-how">
             <li>Send your request</li>
@@ -341,13 +339,13 @@ const loops = "/videos/content-sprint/";
           <a class="cs-whatsapp" href={WHATSAPP_URL} target="_blank" rel="noopener">Questions first? Message us on WhatsApp</a>
         </div>
 
-        <form class="cs-form" id="sprint-form" data-form-id="content-sprint" data-crm-form data-clarity-mask="true" action={CRM_FORM_ENDPOINT} method="POST" novalidate>
-          <input type="hidden" name="redirect" value="https://www.nextvisionstudio.com/quotesend/?submitted=1&source=content-sprint" />
-          <input type="hidden" name="subject" value="Content Sprint request" />
+        <form class="cs-form" id="sprint-form" data-form-id="content-express" data-crm-form data-clarity-mask="true" action={CRM_FORM_ENDPOINT} method="POST" novalidate>
+          <input type="hidden" name="redirect" value="https://www.nextvisionstudio.com/quotesend/?submitted=1&source=content-express" />
+          <input type="hidden" name="subject" value="Content Express request" />
           <input type="hidden" name="from_name" value="NextVision Studio Website" />
-          <input type="hidden" name="form_type" value="Content Sprint request" />
-          <input type="hidden" name="landing_page" value="/content-sprint/" />
-          <input type="hidden" name="service" value={`Content Sprint (${sprint.videos} videos + ${sprint.photos} photos, €${sprint.price})`} />
+          <input type="hidden" name="form_type" value="Content Express request" />
+          <input type="hidden" name="landing_page" value="/content-express/" />
+          <input type="hidden" name="service" value={`Content Express (${sprint.videos} videos + ${sprint.photos} photos, €${sprint.price})`} />
           <input type="hidden" name="value" value={sprint.price} />
           <div class="cs-form__trap" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></div>
 
@@ -429,7 +427,7 @@ const loops = "/videos/content-sprint/";
           {sprintVideos.map((video) => <img src={`${media}poster-${video.id}.webp`} width="540" height="960" alt="" loading="lazy" decoding="async" />)}
         </div>
         <h2 id="cs-end-title" class="cs-end__line">Ready for a month of posts?</h2>
-        <p class="cs-end__offer">One morning, 8 videos and 8 photos for €{sprint.price}.</p>
+        <p class="cs-end__offer">One morning, 8 videos and 8 photos in 72 hours for €{sprint.price}.</p>
         <a class="cs-btn cs-btn--primary" href="#book">{fullyBooked ? `Request a ${sprint.nextMonth} morning` : "Choose a morning"}</a>
         <p class="cs-end__small">€{sprint.price} is the full price. Nothing is added on top.</p>
       </section>

@@ -57,6 +57,11 @@
   ],
   "redirects": [
     {
+      "source": "/content-sprint/",
+      "destination": "/content-express/",
+      "permanent": true
+    },
+    {
       "source": "/home-3-2/",
       "destination": "/",
       "permanent": true
