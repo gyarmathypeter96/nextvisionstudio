@@ -141,10 +141,10 @@ export const proof = [
 
 // Same Irish client set and assets as the home page logo rail.
 export const clientLogos = [
-  { src: "/images/clients/collen-optimized.svg", alt: "Collen Construction", width: 483, height: 107, light: true },
+  { src: "/images/clients/collen-optimized.svg", alt: "Collen Construction", width: 483, height: 107, tone: "wordmark" },
   { src: "/orbit/assets/ventsolve.webp", alt: "VentSolve", width: 200, height: 100 },
   { src: "/orbit/assets/perfect-clean.png", alt: "Perfect Clean", width: 200, height: 100 },
-  { src: "/orbit/assets/gut-fest-340.webp", alt: "Gut Fest", width: 200, height: 100 },
+  { src: "/orbit/assets/gut-fest-340.webp", alt: "Gut Fest", width: 280, height: 280, tone: "badge" },
   { src: "/orbit/assets/leroys-340.webp", alt: "Leroy's Barking World", width: 200, height: 100 },
   { src: "/images/clients/amber-oxygen.svg", alt: "Amber Oxygen Therapy", width: 200, height: 100 },
   { src: "/orbit/assets/balbriggan-braces.png", alt: "Balbriggan Braces", width: 200, height: 100 },

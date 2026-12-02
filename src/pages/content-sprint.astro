@@ -132,7 +132,7 @@ const loops = "/videos/content-sprint/";
           {[0, 1].map((copy) => (
             <ul class="cs-marquee__group" aria-hidden={copy === 1 ? "true" : undefined}>
               {clientLogos.map((logo) => (
-                <li><img src={logo.src} alt={copy === 1 ? "" : logo.alt} width={logo.width} height={logo.height} loading="lazy" decoding="async" class:list={[{ "is-light": logo.light }]} /></li>
+                <li><img src={logo.src} alt={copy === 1 ? "" : logo.alt} width={logo.width} height={logo.height} loading="lazy" decoding="async" class={logo.tone} /></li>
               ))}
             </ul>
           ))}
