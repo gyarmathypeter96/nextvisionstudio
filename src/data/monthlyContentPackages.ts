@@ -1,11 +1,13 @@
-// Owner-approved monthly production packages (prices updated 24 October 2026). These are not editing-only rates
-// or the separate managed-social package. All three include a half day shoot.
+// Monthly production and managed packages approved on 2 December 2026.
+export const euro = (amount: number) => `€${amount.toLocaleString("en-IE")}`;
+
 export const monthlyContentPackages = [
   {
     id: "starter",
     name: "Starter Video",
-    price: 350,
+    price: 490,
     videos: 4,
+    filming: "Filming at your business",
     description: "A focused start for your business on social media.",
     cta: "Choose Starter",
     featured: false,
@@ -13,9 +15,9 @@ export const monthlyContentPackages = [
   {
     id: "monthly",
     name: "Full Monthly Content",
-    price: 550,
-    salePrice: 450,
+    price: 790,
     videos: 8,
+    filming: "Half day filming at your business",
     description: "A steady flow of content, without planning every post yourself.",
     cta: "Choose Monthly Content",
     featured: true,
@@ -23,10 +25,17 @@ export const monthlyContentPackages = [
   {
     id: "growth",
     name: "Growth Video",
-    price: 750,
+    price: 990,
     videos: 12,
+    filming: "Half day filming at your business",
     description: "More videos to share more of what your business does.",
     cta: "Choose Growth",
     featured: false,
   },
+] as const;
+
+export const managedSocialPackages = [
+  { name: "Starter", price: 790, videos: 4, photos: 4, posts: 8, strategy: false },
+  { name: "Grow", price: 1090, videos: 8, photos: 8, posts: 16, strategy: false },
+  { name: "Full House", price: 1390, videos: 12, photos: 8, posts: 20, strategy: true },
 ] as const;

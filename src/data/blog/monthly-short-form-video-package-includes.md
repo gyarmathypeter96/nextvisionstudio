@@ -18,9 +18,9 @@ keywords:
 
 A monthly short-form video package should state what is planned, how much filming time is included, how many edited videos you receive and what happens after delivery. Those details let you compare the real work behind a quote instead of comparing two headline prices that cover different things.
 
-NextVision's current monthly production packages include content planning, a half day at your business and a set number of finished short videos. The published options are four videos for €350, eight for €550 or twelve for €750. They cover video production. Posting, social account management and paid advertising are scoped separately.
+NextVision's monthly production packages include content planning, filming at your business and a set of finished short videos. Prices start at €490 for four videos, then €790 for eight or €990 for twelve. The eight- and twelve-video plans include half a day of filming. You publish the finished videos on these plans.
 
-If you need an ongoing supply of videos, start with the [monthly social media content service](/social-media-content-creation-dublin/). If you only need one defined batch, compare it with [short-form video production in Dublin](/short-form-video-production-dublin/).
+If you want us to publish the content for you, see the [managed monthly social packages](/social-media-content-creation-dublin/#social-packages). For one batch, compare [Content Express](/content-express/) with a tailored [short-form video project](/short-form-video-production-dublin/).
 
 ## What should the package include?
 
@@ -60,11 +60,11 @@ Choose the quantity you can use consistently and the topics you can support with
 
 | NextVision package | Finished short videos | Published price |
 |---|---:|---:|
-| Starter Video | 4 per month | €350 |
-| Full Monthly Content | 8 per month | €550 |
-| Growth Video | 12 per month | €750 |
+| Starter Video | 4 per month | €490 |
+| Full Monthly Content | 8 per month | €790 |
+| Growth Video | 12 per month | €990 |
 
-Each current option includes content planning and a half day of filming at your business. The [package section on the home page](/#content-packages) has the current scope. Your quote confirms exact lengths, formats, filming requirements and included changes. For other video budgets, see the [Dublin videographer price guide](/how-much-does-a-videographer-cost-in-dublin/), the [product video cost guide for Ireland](/blog/product-video-cost-ireland/) and [event videographer prices](/blog/event-videographer-prices-dublin/).
+Each option includes planning and filming at your business. The [package section on the home page](/#content-packages) sets out the filming time for each tier. Your quote confirms exact lengths, formats, filming requirements and included changes. For other video budgets, see the [Dublin videographer price guide](/how-much-does-a-videographer-cost-in-dublin/), the [product video cost guide for Ireland](/blog/product-video-cost-ireland/) and [event videographer prices](/blog/event-videographer-prices-dublin/).
 
 Do not pick a higher quantity because a bigger number looks like better value. If the business only has four useful customer questions this month, a smaller set of thoughtful edits may serve it better. If there are twelve genuinely different topics, a larger package can make sense. The [short-form versus long-form guide](/blog/short-form-vs-long-form-video-dublin/) can help decide whether you need a series of short answers, one fuller explanation or both.
 

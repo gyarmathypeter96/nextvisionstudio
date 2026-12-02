@@ -1,5 +1,6 @@
 import { serviceForPath } from "../config/services";
 import { serviceScopes } from "./serviceScope";
+import { euro, managedSocialPackages } from "./monthlyContentPackages";
 
 export interface LandingCard {
   title: string;
@@ -773,7 +774,7 @@ export const landingPages: Record<string, LandingPageData> = {
       {
         question: "What is included in monthly social media content production?",
         answer:
-          "We agree a recurring plan for ideas, filming, photography and editing. Choose Starter at €490 for 4 videos and 4 photos, Grow at €690 for 4 videos and 8 photos, or Full House at €990 for 8 videos and 8 photos per month. Managed packages include publishing across all your social platforms. The proposal confirms filming time, formats, delivery dates and included changes.",
+          `${managedSocialPackages.map(plan => `${plan.name} is ${euro(plan.price)} monthly for ${plan.videos} videos and ${plan.photos} photos (${plan.posts} posts)`).join(". ")}. All three include captions, publishing and a monthly report. Full House also includes monthly strategy.`,
       },
       {
         question: "Do you create content for Dublin businesses on location?",
@@ -788,7 +789,7 @@ export const landingPages: Record<string, LandingPageData> = {
       {
         question: "Do you manage social media accounts too?",
         answer:
-          "The managed social packages include planning, on-location content production, editing, captions and publishing across all your social platforms. Replying to comments and messages and paid advertising are separate unless included in your written proposal. If you prefer to publish yourself, choose a production-only package.",
+          "Managed packages include planning, on-location production, editing, captions, publishing across your agreed social channels and a monthly report. Replying to comments and messages and paid advertising can be agreed separately.",
       },
       {
         question: "Can the same content be used for ads?",

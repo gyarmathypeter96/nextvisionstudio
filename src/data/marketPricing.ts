@@ -1,19 +1,40 @@
-// NextVision prices supplied by the owner on 18 October 2026; monthly packages updated 24 October 2026.
+import { euro, managedSocialPackages, monthlyContentPackages } from "./monthlyContentPackages";
+import { sprint as express } from "./contentSprint";
+
 // Alternative budgets are owner-supplied illustrations, not surveyed averages.
 // Editing-only work must never be presented as filming plus account management.
 export const nextVisionPrices = [
   {
     id: "monthly-videos",
     title: "Monthly short videos",
-    price: "From €350",
+    price: `From ${euro(monthlyContentPackages[0].price)}`,
     vat: "",
     unit: "Per month",
-    description: "Content planning and a half day shoot at your business every month. Publishing and account management are separate.",
-    tiers: [
-      { videos: 4, price: "€350" },
-      { videos: 8, price: "€550" },
-      { videos: 12, price: "€750" },
-    ],
+    description: "Monthly planning, filming at your business and edited videos ready to post. Full Monthly Content and Growth Video include a half day shoot. You publish the videos.",
+    tiers: monthlyContentPackages.map(plan => ({ name: plan.name, label: `${plan.videos} short videos`, price: euro(plan.price), featured: plan.featured })),
+    href: "/#content-packages",
+    linkLabel: "Compare production packages",
+  },
+  {
+    id: "managed-social",
+    title: "Monthly content with social media management",
+    price: `From ${euro(managedSocialPackages[0].price)}`,
+    vat: "",
+    unit: "Per month",
+    description: "Planning, filming, photography, captions, publishing and a monthly report. Full House also includes monthly strategy.",
+    tiers: managedSocialPackages.map(plan => ({ name: plan.name, label: `${plan.videos} videos + ${plan.photos} photos · ${plan.posts} posts`, price: euro(plan.price), featured: false })),
+    href: "/social-media-content-creation-dublin/#social-packages",
+    linkLabel: "Compare managed social packages",
+  },
+  {
+    id: "content-express",
+    title: "Content Express",
+    price: euro(express.price),
+    vat: "",
+    unit: "One-off",
+    description: `${express.videos} videos and ${express.photos} photos from one morning at your Dublin business, delivered within 72 hours with captions and a posting calendar.`,
+    href: "/content-express/",
+    linkLabel: "Explore Content Express",
   },
   {
     id: "half-day",
@@ -30,15 +51,6 @@ export const nextVisionPrices = [
     vat: "",
     unit: "Per filming day",
     description: "A full day filming session. Edited videos are priced separately.",
-  },
-  {
-    id: "ultimate-organic",
-    title: "Ultimate Organic Social Content",
-    price: "€1,490",
-    vat: "",
-    unit: "Per month",
-    description: "Social media content, management and strategy, with 12 short videos and 4 photos each month. Advertising spend and paid campaign management are separate.",
-    featured: true,
   },
   {
     id: "ad-creative",
@@ -69,14 +81,14 @@ export const marketPricingExamples = [
     item: "Monthly content: 8 short videos with basic editing",
     price: "Approx. €1,500 / month",
     unit: "Illustrative monthly content budget",
-    nextvisionPrice: "€550 / month",
+    nextvisionPrice: `${euro(monthlyContentPackages[1].price)} / month`,
     nextvision: "Full Monthly Content: content planning, a half day shoot and 8 edited short videos. Publishing and account management are separate.",
   },
   {
     item: "Full social media content and management",
     price: "Approx. €2,000 to €3,000 / month",
     unit: "Illustrative managed content budget",
-    nextvisionPrice: "€1,490 / month",
-    nextvision: "Ultimate Organic Social Content: strategy, management, 12 short videos and 4 photos each month.",
+    nextvisionPrice: `${euro(managedSocialPackages[2].price)} / month`,
+    nextvision: "Full House includes monthly strategy, 12 videos and 8 photos, with captions, publishing and a monthly report.",
   },
 ];
