@@ -30,8 +30,9 @@ const clients = [{"name": "Collen Construction", "src": "/images/clients/collen-
   .clients__marquee:hover .clients__track, .clients__marquee:focus-within .clients__track { animation-play-state: paused; }
   .clients__item img { display: block; width: auto; max-width: 100%; height: auto; max-height: 54px; object-fit: contain; opacity: .68; filter: grayscale(1) saturate(0) brightness(1.3); transition: opacity .2s ease, filter .2s ease; }
   .clients__item img[src="/images/clients/red-line-events.png"] { background:#fff; border-radius:4px; opacity:1; filter:invert(1); }
-  .clients__item img[src="/images/clients/collen-optimized.svg"] { background: #fff; padding: 8px 12px; border-radius: 4px; filter: none; opacity: 1; }
-  .clients__item:hover img { opacity: 1; filter: grayscale(0) brightness(1); }
+  .clients__item img[src="/images/clients/collen-optimized.svg"] { filter: brightness(0) invert(.66); opacity: .9; }
+  .clients__item img[src="/images/clients/gut-fest.webp"] { filter: grayscale(1) brightness(.76); opacity: .9; }
+  .clients__item a:is(:hover, :focus-visible) img { opacity: 1; filter: none; }
   @keyframes clients-marquee { to { transform: translateX(-50%); } }
   @media (max-width: 640px) { .clients { padding: 44px 0 50px; } .clients h2 { margin-bottom: 31px; } .clients__item { flex-basis: 132px; height: 58px; padding: 0 20px; } .clients__item img { max-height: 40px; } .clients__track { animation-duration: 34s; } }
   @media (prefers-reduced-motion: reduce) {

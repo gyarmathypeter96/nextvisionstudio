@@ -198,7 +198,7 @@ function selectClip(film, index) {
   dialog.querySelector('.film-description').textContent = film.summary || '';
   const caseLink = dialog.querySelector('.film-case-link');
   caseLink.href = film.caseStudy;
-  caseLink.textContent = `Explore the ${film.title} project`;
+  caseLink.textContent = film.linkLabel || `Explore the ${film.title} project`;
   player.poster = clip.poster.startsWith('/') ? clip.poster : `${assetBase}${clip.poster}`;
   player.src = clip.file.startsWith('/') ? clip.file : `${assetBase}${clip.file}`;
   player.load();
