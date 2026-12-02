@@ -1,9 +1,9 @@
 ---
-import { monthlyContentPackages } from "../data/monthlyContentPackages";
+import { euro, monthlyContentPackages } from "../data/monthlyContentPackages";
+import { sprint as express } from "../data/contentSprint";
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
 const Inclusions = compact ? "details" : "div";
-const promotionActive = new Date() < new Date("2026-12-01T00:00:00Z");
 ---
 
 <section class="content-packages" id="content-packages" aria-labelledby="content-packages-title">
@@ -14,49 +14,44 @@ const promotionActive = new Date() < new Date("2026-12-01T00:00:00Z");
   </header>
 
   <div class="content-packages__grid">
-    {monthlyContentPackages.map((plan) => (
-      <article class:list={["content-plan", { "content-plan--featured": plan.featured }]} data-monthly-plan={plan.id} data-regular-price={plan.price} aria-labelledby={`plan-${plan.id}-title`}>
-        {plan.featured && <>
-          <span class="content-plan__popular">Most popular</span>
-          <svg class="content-plan__gift" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M15 40h70v16H15zM23 56h54v34H23zM50 40v50M50 40C15 40 22 8 40 20L50 40ZM50 40C85 40 78 8 60 20L50 40Z" /></svg>
-        </>}
+    {monthlyContentPackages.map((plan, index) => (
+      <article class:list={["content-plan", { "content-plan--featured": plan.featured }]} data-monthly-plan={plan.id} aria-labelledby={`plan-${plan.id}-title`}>
+        {plan.featured && <span class="content-plan__popular">Most popular</span>}
         <div class="content-plan__top">
-          <span class="content-plan__index" aria-hidden="true">0{monthlyContentPackages.indexOf(plan) + 1}</span>
-          {plan.featured && promotionActive && <span class="content-plan__season"><span aria-hidden="true">✦</span> BLACK FRIDAY DEAL</span>}
+          <span class="content-plan__index" aria-hidden="true">0{index + 1}</span>
         </div>
         <h3 id={`plan-${plan.id}-title`}>{plan.name}</h3>
         <p class="content-plan__description">{plan.description}</p>
-        <p class="content-plan__price">{plan.featured && promotionActive && <del class="content-plan__was">€{plan.price}</del>}<strong>€{("salePrice" in plan && promotionActive ? plan.salePrice : plan.price).toLocaleString("en-IE")}</strong><span>/ month </span></p>
+        <p class="content-plan__price"><strong>{euro(plan.price)}</strong><span>/ month</span></p>
         <Inclusions class:list={[{ "plan-details": compact }]} open={compact ? true : undefined}>
           {compact && <summary><span>What’s included</span><svg class="plan-details__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12h12" /><path class="plan-details__vertical" d="M12 6v12" /></svg></summary>}
         <div class="content-plan__includes">
           <p>Every month, you get</p>
           <ul>
-            {plan.featured && promotionActive && <li class="content-plan__bonus"><strong>Black Friday gift: 8 edited on-location photographs — offer valid until 30 November 2026</strong></li>}
             <li>Strategic content planning</li>
-            <li>Half day filming at your business</li>
+            <li>{plan.filming}</li>
             <li><strong>{plan.videos} short form videos</strong>, edited and ready to post</li>
           </ul>
         </div>
         </Inclusions>
-        <a class="content-plan__cta" href="#contact-form" data-content-plan={plan.id} data-content-plan-name={plan.name} data-content-plan-price={"salePrice" in plan && promotionActive ? plan.salePrice : plan.price} data-black-friday={plan.featured && promotionActive ? "true" : undefined} data-cta-placement={`monthly-package-${plan.id}`}>{plan.cta}<span aria-hidden="true">↗</span></a>
+        <a class="content-plan__cta" href="#contact-form" data-content-plan={plan.id} data-content-plan-name={plan.name} data-content-plan-price={plan.price} data-cta-placement={`monthly-package-${plan.id}`}>{plan.cta}<span aria-hidden="true">↗</span></a>
       </article>
     ))}
   </div>
   <p class="content-packages__note">These packages cover content production, not posting, account management or paid ads. Filming hours, video lengths, formats and included changes are confirmed in your quote.</p>
+  {compact && <article class="content-express-card" aria-labelledby="homepage-express-title">
+    <div>
+      <h3 id="homepage-express-title">Content Express</h3>
+      <p>One morning at your Dublin business. Get {express.videos} videos and {express.photos} photos within 72 hours, with captions and a posting calendar.</p>
+    </div>
+    <div class="content-express-card__action">
+      <strong>{euro(express.price)} one-off</strong>
+      <a href="/content-express/" data-cta-placement="home-content-express">Explore Content Express</a>
+    </div>
+  </article>}
 </section>
 
 <script>
-  if (new Date() >= new Date('2026-12-01T00:00:00Z')) {
-    document.querySelectorAll<HTMLElement>('[data-monthly-plan="monthly"]').forEach(card => {
-      const amount = card.querySelector('.content-plan__price > strong');
-      if(amount) amount.textContent = `€${card.dataset.regularPrice}`;
-      card.querySelectorAll('.content-plan__was,.content-plan__season,.content-plan__bonus').forEach(element=>element.remove());
-      const link = card.querySelector<HTMLElement>('[data-content-plan]');
-      if(link){link.dataset.contentPlanPrice=card.dataset.regularPrice;delete link.dataset.blackFriday;}
-    });
-  }
-
   document.querySelectorAll<HTMLAnchorElement>("[data-content-plan]").forEach((link) => {
     link.addEventListener("click", () => {
       const form = document.querySelector<HTMLFormElement>("#contact-form form");
@@ -68,7 +63,7 @@ const promotionActive = new Date() < new Date("2026-12-01T00:00:00Z");
       if (!form || !service || !packageField || !summary || !name || !price) return;
       service.value = "Monthly Social Media Content";
       service.dispatchEvent(new Event("change", { bubbles: true }));
-      packageField.value = `${name}: EUR ${price} per month${link.dataset.blackFriday ? "; Black Friday: 8 edited on-location photos, offer valid until 30 November 2026" : ""}`;
+      packageField.value = `${name}: EUR ${price} per month`;
       const label = summary.querySelector<HTMLElement>("[data-package-label]");
       if (label) label.textContent = `${name} · €${Number(price).toLocaleString("en-IE")} / month`;
       summary.hidden = false;
@@ -77,14 +72,6 @@ const promotionActive = new Date() < new Date("2026-12-01T00:00:00Z");
 </script>
 
 <style>
-.content-plan__was {font-size:27px;color:#c5ced6;text-decoration-thickness:2px;}
-.content-plan--featured {border-color:#e6d47b!important;background:#101010!important;box-shadow:0 24px 65px #0006!important;}
-.content-plan--featured::before {border-color:#e6d47b66!important;box-shadow:none!important;animation:none!important;}
-.content-plan--featured .content-plan__season {background:#f1df86;color:#15130a;border-color:#f1df86;font-weight:850;font-size:12px;}
-.content-plan--featured .content-plan__bonus {padding:16px;border:1px solid #e6d47b80;border-radius:12px;background:#242116;color:#fff;}
-.content-plan--featured .content-plan__bonus::before {display:none;}
-.content-plan__gift {color:#f1df86!important;}
-
   .content-packages, .content-packages * { box-sizing: border-box; }
   .content-packages { position: relative; width: min(100% - 48px, 1260px); margin: 0 auto; padding: 20px 0 100px; color: #fff; scroll-margin-top: 110px; }
   .content-packages__heading { max-width: 760px; margin-bottom: 54px; }
@@ -96,11 +83,8 @@ const promotionActive = new Date() < new Date("2026-12-01T00:00:00Z");
   .content-plan--featured { isolation: isolate; border-color: rgba(178,222,255,.64); background: radial-gradient(ellipse at 85% 0,rgba(135,190,255,.17),transparent 62%),linear-gradient(155deg,#1b2834,#141a20 65%); box-shadow: 0 0 24px rgba(130,198,255,.13),0 0 65px rgba(130,198,255,.08),inset 0 1px 0 rgba(255,255,255,.09); }
   .content-plan--featured::before { content: ""; position: absolute; z-index: -1; inset: -7px; border: 1px solid rgba(165,210,255,.16); border-radius: 32px; box-shadow: 0 0 30px rgba(131,190,255,.14),0 0 65px rgba(162,133,225,.12); pointer-events: none; animation: content-halo 5s ease-in-out infinite; }
   .content-plan__popular { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); padding: 8px 18px; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; background: #cfeaff; color: #111a22; font-size: 10px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
-  .content-plan__gift { position: absolute; top: 0; right: 0; z-index: -1; width: 145px; height: 145px; border-top-right-radius: 26px; color: #cfeaff; stroke: currentColor; stroke-width: 2; opacity: .35; pointer-events: none; }
   .content-plan__top { display: flex; min-height: 26px; align-items: center; justify-content: space-between; gap: 10px; margin: 7px 0 28px; }
   .content-plan__index { color: rgba(207,234,255,.5); font-size: 12px; font-weight: 650; letter-spacing: .08em; }
-  .content-plan__season { display: inline-flex; align-items: center; gap: 7px; padding: 5px 9px; border: 1px solid rgba(207,234,255,.15); border-radius: 999px; background: rgba(10,16,22,.4); color: #cfeaff; font-size: 10px; white-space: nowrap; }
-  .content-plan__season > span { color: #dccdff; font-size: 13px; }
   h3 { position: relative; margin: 0; font-size: clamp(24px,2.35vw,30px); font-weight: 650; letter-spacing: -.035em; line-height: 1.14; }
   .content-plan__description { min-height: 54px; margin: 15px 0 0; color: rgba(255,255,255,.62); font-size: 14px; line-height: 1.7; }
   .content-plan__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin: 30px 0; }
@@ -119,7 +103,13 @@ const promotionActive = new Date() < new Date("2026-12-01T00:00:00Z");
   .content-plan--featured .content-plan__cta:hover { background: #e2f3ff; }
   .content-plan__cta:focus-visible { outline: 2px solid #cfeaff; outline-offset: 5px; }
   .content-packages__note { max-width: 78ch; margin: 26px 0 0; color: rgba(255,255,255,.75); font-size: 14px; line-height: 1.7; }
+  .content-express-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-top: 28px; padding: clamp(20px, 3vw, 32px); border: 1px solid #4f4361; border-radius: 20px; background: #19151f; }
+  .content-express-card p { margin: 8px 0 0; max-width: 61ch; color: #ccc4d2; font-size: 14px; line-height: 1.65; }
+  .content-express-card__action { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+  .content-express-card__action a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 17px; border-radius: 999px; background: #e4d7ff; color: #201330; font-size: 13px; font-weight: 750; text-decoration: none; }
+  .content-express-card__action a:hover { background: #f3edff; }
+  .content-express-card__action a:focus-visible { outline: 2px solid #e4d7ff; outline-offset: 4px; }
   @keyframes content-halo { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
-  @media (max-width: 900px) { .content-packages { width: min(calc(100% - 32px),560px); padding: 12px 0 64px; } .content-packages__heading { margin-bottom: 42px; } .content-packages__grid { grid-template-columns: 1fr; gap: 30px; } .content-plan { padding: 28px; } .content-plan__top { min-height: 26px; flex-wrap: nowrap; } h3 { font-size: 29px; } .content-plan__description { min-height: 0; } .content-plan__price > strong { font-size: 53px; } .content-plan__gift { width: 155px; height: 155px; } }
+  @media (max-width: 900px) { .content-packages { width: min(calc(100% - 32px),560px); padding: 12px 0 64px; } .content-packages__heading { margin-bottom: 42px; } .content-packages__grid { grid-template-columns: 1fr; gap: 30px; } .content-plan { padding: 28px; } .content-plan__top { min-height: 26px; flex-wrap: nowrap; } h3 { font-size: 29px; } .content-plan__description { min-height: 0; } .content-plan__price > strong { font-size: 53px; } }
   @media (prefers-reduced-motion: reduce) { .content-plan--featured::before { animation: none; opacity: .75; } .content-plan__cta { transition: none; } }
 </style>

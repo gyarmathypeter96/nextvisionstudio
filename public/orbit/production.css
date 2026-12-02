@@ -17,12 +17,10 @@
 
 /* Keep the original package business rules inside the Orbit presentation. */
 .orbit-home .ported-packages .content-packages{width:100%;max-width:none;padding:0;margin:0}
-.orbit-home .ported-packages .content-plan__gift,.orbit-home .ported-packages .content-plan__index{display:none}
+.orbit-home .ported-packages .content-plan__index{display:none}
 .orbit-home .ported-packages .content-plan--featured{background:#17121f!important;border-color:#80659c!important;box-shadow:none!important}
 .orbit-home .ported-packages .content-plan--featured:before{display:none}
 .orbit-home .ported-packages .content-plan__popular{background:#19141f;color:#eee;border-color:#80659c}
-.orbit-home .ported-packages .content-plan__season{background:none!important;border:0!important;padding:0;color:#b09bca!important;font-size:10px!important}
-.orbit-home .ported-packages .content-plan__bonus{padding:0!important;border:0!important;background:none!important}
 .orbit-home .ported-packages .content-plan__includes{padding-top:0;border-top:0}
 .orbit-home .ported-packages .content-plan--featured .content-plan__cta{background:none;color:#fff}
 @media(max-width:760px){.orbit-home .ported-packages .plan-details{margin-top:0}.orbit-home .ported-packages .plan-details>summary{display:block;padding:11px 0}.orbit-home .ported-packages .content-plan__price{margin:18px 0}.orbit-home .ported-packages .content-plan__top{min-height:14px;margin:0 0 14px}.orbit-home .ported-packages .content-plan__description{min-height:0}}

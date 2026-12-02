@@ -4,9 +4,13 @@ import MarketPriceComparison from "../components/MarketPriceComparison.astro";
 import NextVisionPrices from "../components/NextVisionPrices.astro";
 import ContactForm from "../components/ContactForm.astro";
 import { BUSINESS_ID, FOUNDER_ID } from "../config/site";
+import { euro, managedSocialPackages, monthlyContentPackages } from "../data/monthlyContentPackages";
+import { sprint as express } from "../data/contentSprint";
 
 const canonical =
   "https://www.nextvisionstudio.com/how-much-does-a-videographer-cost-in-dublin/";
+const productionPrices = monthlyContentPackages.map(plan => `${euro(plan.price)} for ${plan.videos} short videos`).join(", ");
+const managedStartingPrice = euro(managedSocialPackages[0].price);
 
 const faq = [
   {
@@ -17,12 +21,12 @@ const faq = [
   {
     question: "How much do monthly short video packages cost?",
     answer:
-      "NextVision Studio monthly packages cost €350 for 4 short videos, €550 for 8 and €750 for 12. Each month includes content planning and a half day shoot at your business. Publishing and account management are separate.",
+      `NextVision Studio offers ${productionPrices} per month. All three include planning and filming at your business. Full Monthly Content and Growth Video include a half day shoot. You publish your videos.`,
   },
   {
-    question: "What is included in Ultimate Organic Social Content?",
+    question: "What is included in managed social media packages?",
     answer:
-      "The NextVision Studio Ultimate Organic Social Content package costs €1,490 per month. It includes social media content, management and strategy, with 12 short videos and 4 photos each month. Advertising spend and paid campaign management are separate.",
+      `Our managed packages include captions, publishing and a monthly report. ${managedSocialPackages.map(plan => `${plan.name} is ${euro(plan.price)} per month for ${plan.videos} videos and ${plan.photos} photos (${plan.posts} posts)`).join(". ")}. Full House also includes monthly strategy.`,
   },
   {
     question: "How much does a set of social video ads cost?",
@@ -54,7 +58,7 @@ const articleSchema = {
       image:
         "https://www.nextvisionstudio.com/images/portfolio/JVA_WxYY3p0.webp",
       datePublished: "2026-06-19",
-      dateModified: "2026-11-08",
+      dateModified: "2026-12-02",
       author: {
         "@id": FOUNDER_ID,
       },
@@ -82,7 +86,7 @@ const articleSchema = {
 
 <BaseLayout
   title="Videographer Prices Dublin 2026 | Filming & Video Packages"
-  description="Dublin videographer prices: half-day filming €250, full-day €450 (editing separate), or 4 monthly short videos from €350. Compare inclusions and get a quote."
+  description={`Compare Dublin videographer prices: filming from €250, monthly short videos from ${euro(monthlyContentPackages[0].price)}, and Content Express at ${euro(express.price)} once.`}
   canonical={canonical}
   ogImage="https://www.nextvisionstudio.com/images/portfolio/JVA_WxYY3p0.webp"
 >
@@ -100,7 +104,7 @@ const articleSchema = {
         </p>
         <div class="article-hero__meta">
           <span>By Peter Gyarmathy</span>
-          <span>Updated 8 November 2026</span>
+          <span>Updated 2 December 2026</span>
           <span>8 minute read</span>
         </div>
       </header>
@@ -117,8 +121,8 @@ const articleSchema = {
           <p>
             At NextVision Studio, half day shooting costs <strong>€250</strong>{" "}
             and full day shooting costs <strong>€450</strong>. Monthly short
-            video packages start at <strong>€350</strong> for 4 videos,
-            including content planning and a half day shoot. <strong>Filming-only rates exclude editing;</strong> your quote confirms the finished videos and any extras. The video-focused Ultimate Organic Social Content package is <strong>€1,490</strong> a month.
+            video packages start at <strong>{euro(monthlyContentPackages[0].price)}</strong> for 4 videos,
+            with planning, filming and editing included. Managed social media starts at <strong>{managedStartingPrice} a month</strong>. Filming-only rates cover the time on site. Your quote sets out the finished edits and any extras.
           </p>
           <p>
             This guide covers video for businesses, events and campaigns. Wedding
@@ -169,7 +173,11 @@ const articleSchema = {
             </a>
           </div>
 
-          <h2>Which video package should you choose?</h2><p><strong>Need filming only?</strong> Choose a half day or full day shoot; editing is quoted separately. <strong>Need finished short videos?</strong> Our <a href="/short-form-video-production-dublin/">short-form video production packages</a> at €350, €550 and €750 include planning, filming and editing, with publishing handled by you.</p><p><strong>Want us to create and publish your monthly posts?</strong> Our <a href="/social-media-content-creation-dublin/#social-packages">managed social packages start at €490</a>. For a video-heavy plan, Ultimate Organic Social Content is €1,490 a month for 12 short videos and 4 photos, with strategy and management. Choose by the work you need handled, then ask for the exact scope in writing.</p><h2>See how the scope changes between real projects</h2>
+          <h2>Which video package should you choose?</h2>
+          <p>For a regular supply of finished videos you can publish yourself, choose <a href="/short-form-video-production-dublin/">short-form video production</a>. Monthly plans are priced at {productionPrices}.</p>
+          <p>If you want us to write captions, publish and report each month, <a href="/social-media-content-creation-dublin/#social-packages">managed social starts at {managedStartingPrice}</a>.</p>
+          <p>For a launch or a one-off batch, <a href="/content-express/">Content Express</a> is {euro(express.price)} for {express.videos} videos, {express.photos} photos and a posting calendar.</p>
+          <h2>See how the scope changes between real projects</h2>
           <p>
             A live event and an ongoing content programme need different plans.
             Our <a href="/case-studies/gut-fest-event-videography-dublin/">Gut Fest event project</a>
@@ -267,8 +275,8 @@ const articleSchema = {
           <div>
             <span>Quick answer</span>
             <p>
-              Half day filming €250, full day €450, monthly short videos from
-              €350 a month. Compare what is included as well as the price.
+              Half day filming €250, full day €450, monthly short videos from {euro(monthlyContentPackages[0].price)} a month.
+              Compare what is included as well as the price.
             </p>
           </div>
           <nav aria-label="Related services">

@@ -32,8 +32,6 @@
 .cs :focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
 .cs .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .minimal-site-logo { display: none; }
-/* The Black Friday monthly offer competes with this one; keep it off this page. */
-.bf-launch, #black-friday-deal { display: none !important; }
 
 /* Buttons */
 .cs-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 100px; border: 1px solid transparent; font: 800 14px/1 var(--body); letter-spacing: .01em; text-decoration: none; white-space: nowrap; transition: transform .2s, background .2s, color .2s; }

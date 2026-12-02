@@ -1,8 +1,6 @@
 ---
 import { nextVisionPrices } from "../data/marketPricing";
 
-// Most-chosen monthly tier, matching the "Most popular" card on the home page.
-const popularVideos = 8;
 ---
 
 <section class="own-prices" id="nextvision-prices" aria-labelledby="own-prices-title">
@@ -10,38 +8,39 @@ const popularVideos = 8;
   <p>Your written quote confirms filming hours, locations, video lengths, formats, delivery dates and included changes.</p>
   <div class="own-prices__grid">
     {nextVisionPrices.map((offer) => {
-      const tiers = "tiers" in offer ? offer.tiers : undefined;
+      const { tiers } = offer;
+      const href = offer.href ?? "#contact-form";
+      const linkLabel = offer.linkLabel ?? "Get a quote";
       return (
         <article
-          class:list={{ "own-prices__card": true, "own-prices__card--wide": Boolean(tiers), "own-prices__card--featured": "featured" in offer && offer.featured }}
+          class:list={{ "own-prices__card": true, "own-prices__card--wide": Boolean(tiers) || offer.id === "content-express" }}
           data-nextvision-price={offer.id}
           aria-labelledby={`price-${offer.id}-title`}
         >
-          {"featured" in offer && offer.featured && <span class="own-prices__badge">Content, strategy and management</span>}
           <h3 id={`price-${offer.id}-title`}>{offer.title}</h3>
           {tiers ? (
             <>
               <p>{offer.description}</p>
               <ul class="own-prices__tiers">
                 {tiers.map((tier) => (
-                  <li class:list={{ "own-prices__tier--popular": tier.videos === popularVideos }}>
+                  <li class:list={{ "own-prices__tier--popular": tier.featured }}>
+                    <span>{tier.name}</span>
                     <strong>{tier.price}</strong>
-                    <span>{tier.videos} short videos</span>
-                    {tier.videos === popularVideos && <em>Most popular</em>}
+                    <span>{tier.label}</span>
+                    {tier.featured && <em>Most popular</em>}
                   </li>
                 ))}
               </ul>
               <small>Per month</small>
-              <a href="/#content-packages" data-cta-placement={`price-${offer.id}`}>Compare the three packages</a>
             </>
           ) : (
             <>
               <p class="own-prices__amount">{offer.price} <span>{offer.vat}</span></p>
               <small>{offer.unit}</small>
               <p>{offer.description}</p>
-              <a href={offer.id === "ultimate-organic" ? "/social-media-content-creation-dublin/#landing-contact" : "#contact-form"} data-cta-placement={`price-${offer.id}`}>Get a quote</a>
             </>
           )}
+          <a href={href} data-cta-placement={`price-${offer.id}`}>{linkLabel}</a>
         </article>
       );
     })}
@@ -57,8 +56,6 @@ const popularVideos = 8;
   .own-prices__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
   .own-prices__card { min-width: 0; display: flex; flex-direction: column; padding: 25px; border: 1px solid rgba(180,220,255,.2); border-radius: 22px; background: #171d22; }
   .own-prices__card--wide { grid-column: 1 / -1; border-color: rgba(207,234,255,.5); background: radial-gradient(ellipse at 100% 0, rgba(155,210,255,.17), transparent 70%), #171d22; }
-  .own-prices__card--featured { border-color: rgba(207,234,255,.36); }
-  .own-prices__badge { margin-bottom: 12px; color: #cfeaff; font-size: 13px; font-weight: 800; }
   .own-prices__card h3 { margin: 0; color: #fff; font-size: 23px; line-height: 1.2; }
   .own-prices__card p { color: rgba(255,255,255,.74); font-size: 15px; line-height: 1.65; }
   .own-prices__card .own-prices__amount { margin: 22px 0 5px; color: #fff; font-size: 38px; font-weight: 850; line-height: 1.15; }
@@ -79,5 +76,8 @@ const popularVideos = 8;
     .own-prices__tiers { gap: 8px; }
     .own-prices__tiers li { padding: 14px 12px; }
     .own-prices__tiers span { font-size: 14px; }
+  }
+  @media (max-width: 470px) {
+    .own-prices__tiers { grid-template-columns: 1fr; }
   }
 </style>
