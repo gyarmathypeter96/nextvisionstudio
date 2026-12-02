@@ -39,19 +39,40 @@ const Inclusions = compact ? "details" : "div";
     ))}
   </div>
   <p class="content-packages__note">These packages cover content production, not posting, account management or paid ads. Filming hours, video lengths, formats and included changes are confirmed in your quote.</p>
-  {compact && <article class="content-express-card" aria-labelledby="homepage-express-title">
-    <div>
-      <h3 id="homepage-express-title">Content Express</h3>
-      <p>One morning at your Dublin business. Get {express.videos} videos and {express.photos} photos within 72 hours, with captions and a posting calendar.</p>
+  {compact && <article class="content-express-card" aria-labelledby="homepage-express-title" data-express-card>
+    <svg class="express-current" viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="express-current__base" d="M0 6 L25 1 L50 11 L75 1 L100 11 L125 1 L150 11 L175 1 L200 11 L225 1 L250 11 L275 1 L300 11 L325 1 L350 11 L375 1 L400 11 L425 1 L450 11 L475 1 L500 11 L525 1 L550 11 L575 1 L600 6" />
+      <path class="express-current__spark" d="M0 6 L25 1 L50 11 L75 1 L100 11 L125 1 L150 11 L175 1 L200 11 L225 1 L250 11 L275 1 L300 11 L325 1 L350 11 L375 1 L400 11 L425 1 L450 11 L475 1 L500 11 L525 1 L550 11 L575 1 L600 6" pathLength="1000" />
+    </svg>
+    <div class="express-visual" aria-hidden="true">
+      <span class="express-visual__flash"></span>
+      <p class="express-visual__hours">72<span>h</span></p>
+      <svg class="express-bolts" viewBox="0 0 360 200" focusable="false">
+        <g class="express-bolt express-bolt--a"><path class="express-bolt__glow" d="M252 4 L196 78 L232 82 L150 150 L184 152 L96 196" /><path class="express-bolt__core" d="M252 4 L196 78 L232 82 L150 150 L184 152 L96 196" /></g>
+        <g class="express-bolt express-bolt--b"><path class="express-bolt__glow" d="M258 2 L206 72 L226 88 L158 142 L192 158 L104 198" /><path class="express-bolt__core" d="M258 2 L206 72 L226 88 L158 142 L192 158 L104 198" /></g>
+        <g class="express-bolt express-bolt--c"><path class="express-bolt__glow" d="M246 6 L188 84 L240 76 L144 156 L178 146 L90 194" /><path class="express-bolt__core" d="M246 6 L188 84 L240 76 L144 156 L178 146 L90 194" /></g>
+      </svg>
+    </div>
+    <div class="content-express-card__copy">
+      <h3 id="homepage-express-title"><span>One morning.</span> A whole month of content in 72&nbsp;hours.</h3>
+      <p>Content Express: we film at your Dublin business for one morning. {express.videos} vertical videos and {express.photos} edited photos land within 72 hours, with captions and a 31-day posting calendar free.</p>
     </div>
     <div class="content-express-card__action">
-      <strong>{euro(express.price)} one-off</strong>
-      <a href="/content-express/" data-cta-placement="home-content-express">Explore Content Express</a>
+      <p class="content-express-card__price"><strong>{euro(express.price)} one-off</strong><span>Dublin value {express.dublinValue}</span></p>
+      <a href="/content-express/" data-cta-placement="home-content-express">Get Content Express<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 6 13h5l-1 8 7-10h-5l1-8Z" /></svg></a>
     </div>
   </article>}
 </section>
 
 <script>
+  // The Content Express lightning only animates while the card is on screen.
+  const expressCard = document.querySelector<HTMLElement>("[data-express-card]");
+  if (expressCard && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      expressCard.toggleAttribute("data-live", entry.isIntersecting);
+    }, { rootMargin: "80px 0px" }).observe(expressCard);
+  }
+
   document.querySelectorAll<HTMLAnchorElement>("[data-content-plan]").forEach((link) => {
     link.addEventListener("click", () => {
       const form = document.querySelector<HTMLFormElement>("#contact-form form");
@@ -103,13 +124,45 @@ const Inclusions = compact ? "details" : "div";
   .content-plan--featured .content-plan__cta:hover { background: #e2f3ff; }
   .content-plan__cta:focus-visible { outline: 2px solid #cfeaff; outline-offset: 5px; }
   .content-packages__note { max-width: 78ch; margin: 26px 0 0; color: rgba(255,255,255,.75); font-size: 14px; line-height: 1.7; }
-  .content-express-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-top: 28px; padding: clamp(20px, 3vw, 32px); border: 1px solid #4f4361; border-radius: 20px; background: #19151f; }
-  .content-express-card p { margin: 8px 0 0; max-width: 61ch; color: #ccc4d2; font-size: 14px; line-height: 1.65; }
-  .content-express-card__action { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
-  .content-express-card__action a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 17px; border-radius: 999px; background: #e4d7ff; color: #201330; font-size: 13px; font-weight: 750; text-decoration: none; }
-  .content-express-card__action a:hover { background: #f3edff; }
-  .content-express-card__action a:focus-visible { outline: 2px solid #e4d7ff; outline-offset: 4px; }
+  .content-express-card { --lime: #ccff59; --violet: #9239ff; position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr); grid-template-areas: "copy visual" "action visual"; align-items: center; gap: 22px 48px; margin-top: 40px; padding: clamp(30px, 4vw, 52px); overflow: hidden; border: 1px solid rgba(204,255,89,.38); border-radius: 28px; background: radial-gradient(ellipse 70% 90% at 88% 40%, rgba(146,57,255,.34), transparent 70%), linear-gradient(160deg, #17111f, #0c0a10 70%); box-shadow: 0 24px 60px -24px rgba(146,57,255,.55), inset 0 1px 0 rgba(255,255,255,.06); }
+  .content-express-card__copy { grid-area: copy; position: relative; z-index: 1; }
+  .content-express-card h3 span { display: block; color: var(--lime); }
+  .content-express-card h3 { max-width: 19ch; font-size: clamp(34px, 4vw, 54px); font-weight: 800; line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
+  .content-express-card__copy p { margin: 18px 0 0; max-width: 54ch; color: #d9d2e4; font-size: clamp(15px, 1.2vw, 17px); line-height: 1.65; }
+  .content-express-card__action { grid-area: action; position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; }
+  .content-express-card .content-express-card__price { display: grid; gap: 4px; margin: 0; }
+  .content-express-card__price strong { color: #fff; font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+  .content-express-card__price span { color: var(--lime); font-size: 13px; font-weight: 750; }
+  .content-express-card__action a { display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 12px 24px; border-radius: 999px; background: var(--lime); color: #0c0a10; font-size: 15px; font-weight: 800; text-decoration: none; box-shadow: 0 10px 28px -10px rgba(204,255,89,.65); transition: transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s ease; }
+  .content-express-card__action a svg { width: 18px; height: 18px; fill: currentColor; }
+  .content-express-card__action a:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -12px rgba(204,255,89,.8); }
+  .content-express-card__action a:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
+  .express-visual { grid-area: visual; position: relative; display: grid; place-items: center; min-height: 230px; }
+  .express-visual__hours { position: relative; margin: 0; color: transparent; font-size: clamp(120px, 13vw, 190px); font-weight: 800; line-height: .8; letter-spacing: -.06em; -webkit-text-stroke: 2px rgba(204,255,89,.9); }
+  .express-visual__hours span { font-size: .42em; letter-spacing: 0; -webkit-text-stroke-width: 1.5px; }
+  .express-visual__flash { position: absolute; inset: -20%; background: radial-gradient(closest-side at 55% 50%, rgba(204,255,89,.28), transparent); opacity: 0; will-change: opacity; }
+  .express-bolts { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .express-bolt { opacity: 0; will-change: opacity; }
+  .express-bolt--a { opacity: 1; }
+  .express-bolt path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .express-bolt__glow { stroke: rgba(176,107,255,.55); stroke-width: 12; }
+  .express-bolt__core { stroke: #f4ffd6; stroke-width: 3.5; }
+  .express-current { position: absolute; top: 0; left: 0; width: 100%; height: 12px; overflow: visible; }
+  .express-current path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .express-current__base { stroke: rgba(204,255,89,.22); stroke-width: 1.5; }
+  .express-current__spark { stroke: var(--lime); stroke-width: 2.5; stroke-dasharray: 90 910; stroke-dashoffset: 1000; }
+  .content-express-card[data-live] .express-bolt--a { animation: express-bolt-a 1.1s steps(1, end) infinite; }
+  .content-express-card[data-live] .express-bolt--b { animation: express-bolt-b 1.1s steps(1, end) infinite; }
+  .content-express-card[data-live] .express-bolt--c { animation: express-bolt-c 1.1s steps(1, end) infinite; }
+  .content-express-card[data-live] .express-visual__flash { animation: express-flash 3.3s ease-out infinite; }
+  .content-express-card[data-live] .express-current__spark { animation: express-current 2.4s linear infinite; }
+  @keyframes express-bolt-a { 0% { opacity: 1; } 8% { opacity: 0; } 12% { opacity: 1; } 30% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes express-bolt-b { 0% { opacity: 0; } 34% { opacity: 1; } 44% { opacity: 0; } 48% { opacity: 1; } 64% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes express-bolt-c { 0% { opacity: 0; } 68% { opacity: 1; } 78% { opacity: .35; } 82% { opacity: 1; } 96% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes express-flash { 0%, 100% { opacity: 0; } 3% { opacity: 1; } 18% { opacity: 0; } 36% { opacity: .55; } 48% { opacity: 0; } }
+  @keyframes express-current { to { stroke-dashoffset: 0; } }
   @keyframes content-halo { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
   @media (max-width: 900px) { .content-packages { width: min(calc(100% - 32px),560px); padding: 12px 0 64px; } .content-packages__heading { margin-bottom: 42px; } .content-packages__grid { grid-template-columns: 1fr; gap: 30px; } .content-plan { padding: 28px; } .content-plan__top { min-height: 26px; flex-wrap: nowrap; } h3 { font-size: 29px; } .content-plan__description { min-height: 0; } .content-plan__price > strong { font-size: 53px; } }
-  @media (prefers-reduced-motion: reduce) { .content-plan--featured::before { animation: none; opacity: .75; } .content-plan__cta { transition: none; } }
+  @media (max-width: 900px) { .content-express-card { grid-template-columns: 1fr; grid-template-areas: "visual" "copy" "action"; gap: 22px; margin-top: 34px; padding: 26px 22px 28px; } .express-visual { min-height: 150px; } .express-visual__hours { font-size: 128px; } .content-express-card h3 { font-size: 34px; } .content-express-card__action a { width: 100%; justify-content: center; } }
+  @media (prefers-reduced-motion: reduce) { .content-plan--featured::before { animation: none; opacity: .75; } .content-plan__cta { transition: none; } .content-express-card[data-live] .express-bolt, .content-express-card[data-live] .express-visual__flash, .content-express-card[data-live] .express-current__spark { animation: none; } .content-express-card__action a { transition: none; } }
 </style>
