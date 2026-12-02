@@ -27,14 +27,28 @@
 .client-logo img{transition:filter .35s ease,opacity .35s ease}
 .client-logo:hover img{filter:grayscale(0) brightness(1);opacity:1}
 .about-copy>div{grid-column:2}
-.workflow-orbit{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:clamp(160px,22vw,280px);aspect-ratio:1;isolation:isolate}
+.workflow-orbit{--orbit-inset:10px;position:absolute;right:16px;top:50%;transform:translateY(-50%);width:clamp(160px,22vw,280px);aspect-ratio:1;isolation:isolate}
 .orbit-track,.orbit-inner,.orbit-rotor,.orbit-core{position:absolute;border-radius:50%}
-.orbit-track{inset:10px;border:1px solid #565650}
+.orbit-track,.orbit-arc,.orbit-rotor{inset:var(--orbit-inset)}
+.orbit-track{border:1px solid #565650}
 .orbit-inner{inset:28px;border:1px dashed #30302b}
-.orbit-rotor{inset:10px;transform:rotate(calc(var(--journey) * 360deg));transition:transform .18s ease-out;will-change:transform}
+.orbit-rotor{transform:rotate(calc(var(--journey) * 360deg));transition:transform .18s ease-out;will-change:transform}
 .orbit-bead{position:absolute;left:50%;top:0;width:10px;height:10px;border-radius:50%;background:var(--step-color);transform:translate(-50%,-50%);box-shadow:0 0 16px color-mix(in srgb,var(--step-color),transparent 75%);transition:background .25s ease}
-.orbit-arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:rotate(-90deg);stroke:var(--step-color);stroke-width:.8;opacity:.6}
-.orbit-arc circle{fill:none;stroke-dasharray:32 276;stroke-linecap:round}
+.orbit-arc {
+  position: absolute;
+  width: calc(100% - var(--orbit-inset) * 2);
+  height: calc(100% - var(--orbit-inset) * 2);
+  overflow: visible;
+  transform: rotate(-90deg);
+  stroke: var(--step-color);
+  stroke-width: 1;
+}
+.orbit-arc circle {
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--journey));
+  transition: stroke-dashoffset .18s ease-out;
+}
 .orbit-core{inset:29%;border:1px solid #ffffff0b;background:radial-gradient(circle at 35% 30%,#191919,#0d0d0d);box-shadow:0 8px 25px #0003;display:grid;place-items:center;color:var(--step-color);transition:color .25s ease}
 .workflow-icon{position:absolute;width:52%;height:52%;stroke:currentColor;fill:none;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.96);transition:opacity .22s ease,transform .35s ease}
 .workflow-icon.is-current{opacity:1;transform:scale(1)}
@@ -59,5 +73,5 @@
 .form-status{font-size:13px;line-height:1.8;max-width:700px}
 .form-status:not(:empty){margin-top:22px;padding:16px 18px;background:#e9e9df;border-radius:10px}
 .form-status[data-state="error"]{color:#9c252c;background:#f4e7e4}
-@media(max-width:760px){.workflow-orbit{width:112px;top:auto;bottom:0;right:8px;transform:none}.orbit-track,.orbit-rotor{inset:8px}.orbit-inner{inset:19px}.orbit-bead{width:7px;height:7px}.orbit-core{inset:28%}.enquiry-form{margin-top:35px}.form-grid{grid-template-columns:1fr;gap:20px}.form-wide{grid-column:auto}.form-field input,.form-field select,.form-field textarea{font-size:16px}.form-actions{gap:15px}.enquiry-submit{width:100%}.demo-form-note{max-width:none}}
+@media(max-width:760px){.workflow-orbit{--orbit-inset:8px;width:112px;top:auto;bottom:0;right:8px;transform:none}.orbit-inner{inset:19px}.orbit-bead{width:7px;height:7px}.orbit-core{inset:28%}.enquiry-form{margin-top:35px}.form-grid{grid-template-columns:1fr;gap:20px}.form-wide{grid-column:auto}.form-field input,.form-field select,.form-field textarea{font-size:16px}.form-actions{gap:15px}.enquiry-submit{width:100%}.demo-form-note{max-width:none}}
 @media(prefers-reduced-motion:reduce){.workflow-orbit{display:none}.client-logo img{transition:none}}
