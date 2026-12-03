@@ -1,6 +1,7 @@
 ---
 import { euro, monthlyContentPackages } from "../data/monthlyContentPackages";
 import { sprint as express } from "../data/contentSprint";
+import BackgroundMotionControl from "./BackgroundMotionControl.astro";
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
 const Inclusions = compact ? "details" : "div";
@@ -39,20 +40,20 @@ const Inclusions = compact ? "details" : "div";
     ))}
   </div>
   <p class="content-packages__note">These packages cover content production, not posting, account management or paid ads. Filming hours, video lengths, formats and included changes are confirmed in your quote.</p>
-  {compact && <article class="content-express-card" aria-labelledby="homepage-express-title" data-express-card>
+  {compact && <article class="content-express-card" id="content-express-card" aria-labelledby="homepage-express-title" data-express-card data-background-motion>
+    <span class="content-express-card__storm" data-express-storm aria-hidden="true"></span>
     <svg class="express-current" viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path class="express-current__base" d="M0 6 L25 1 L50 11 L75 1 L100 11 L125 1 L150 11 L175 1 L200 11 L225 1 L250 11 L275 1 L300 11 L325 1 L350 11 L375 1 L400 11 L425 1 L450 11 L475 1 L500 11 L525 1 L550 11 L575 1 L600 6" />
+      <path class="express-current__trail" d="M0 6 L25 1 L50 11 L75 1 L100 11 L125 1 L150 11 L175 1 L200 11 L225 1 L250 11 L275 1 L300 11 L325 1 L350 11 L375 1 L400 11 L425 1 L450 11 L475 1 L500 11 L525 1 L550 11 L575 1 L600 6" pathLength="1000" />
       <path class="express-current__spark" d="M0 6 L25 1 L50 11 L75 1 L100 11 L125 1 L150 11 L175 1 L200 11 L225 1 L250 11 L275 1 L300 11 L325 1 L350 11 L375 1 L400 11 L425 1 L450 11 L475 1 L500 11 L525 1 L550 11 L575 1 L600 6" pathLength="1000" />
     </svg>
     <div class="express-visual" aria-hidden="true">
-      <span class="express-visual__flash"></span>
-      <p class="express-visual__hours">72<span>h</span></p>
-      <svg class="express-bolts" viewBox="0 0 360 200" focusable="false">
-        <g class="express-bolt express-bolt--a"><path class="express-bolt__glow" d="M252 4 L196 78 L232 82 L150 150 L184 152 L96 196" /><path class="express-bolt__core" d="M252 4 L196 78 L232 82 L150 150 L184 152 L96 196" /></g>
-        <g class="express-bolt express-bolt--b"><path class="express-bolt__glow" d="M258 2 L206 72 L226 88 L158 142 L192 158 L104 198" /><path class="express-bolt__core" d="M258 2 L206 72 L226 88 L158 142 L192 158 L104 198" /></g>
-        <g class="express-bolt express-bolt--c"><path class="express-bolt__glow" d="M246 6 L188 84 L240 76 L144 156 L178 146 L90 194" /><path class="express-bolt__core" d="M246 6 L188 84 L240 76 L144 156 L178 146 L90 194" /></g>
-      </svg>
+      <span class="express-visual__glow"></span>
+      <span class="express-visual__flash" data-express-flash></span>
+      <p class="express-visual__hours"><span class="express-hours__line">72<small>h</small></span><span class="express-hours__lit" data-express-lit>72<small>h</small></span></p>
+      <canvas class="express-sky" data-express-sky></canvas>
     </div>
+    <div class="express-motion"><BackgroundMotionControl controls="content-express-card" playLabel="Play the lightning animation" pauseLabel="Pause the lightning animation" iconOnly /></div>
     <div class="content-express-card__copy">
       <h3 id="homepage-express-title"><span>One morning.</span> A whole month of content in 72&nbsp;hours.</h3>
       <p>Content Express: we film at your Dublin business for one morning. {express.videos} vertical videos and {express.photos} edited photos land within 72 hours, with captions and a 31-day posting calendar free.</p>
@@ -65,13 +66,187 @@ const Inclusions = compact ? "details" : "div";
 </section>
 
 <script>
-  // The Content Express lightning only animates while the card is on screen.
-  const expressCard = document.querySelector<HTMLElement>("[data-express-card]");
-  if (expressCard && "IntersectionObserver" in window) {
+  // Content Express lightning. Each strike draws a new forked bolt on a canvas,
+  // flashes twice like a real return stroke, then fades out smoothly. Frames are
+  // only drawn during a strike, only while the card is on screen, and never for
+  // visitors who prefer reduced motion or who press pause.
+  type Point = { x: number; y: number };
+  type Channel = { points: Point[]; weight: number };
+
+  const STRIKE_MS = 820;
+  const STROKES = [
+    { width: 24, rgb: "150, 96, 255", alpha: 0.07 },
+    { width: 10, rgb: "186, 150, 255", alpha: 0.2 },
+    { width: 3.6, rgb: "232, 255, 196", alpha: 0.85 },
+    { width: 1.6, rgb: "255, 255, 255", alpha: 1 },
+  ];
+
+  // Brightness over one strike: main stroke, one restrike, then a slow fade.
+  // Two peaks per strike and 1.6 s or more between strikes stays well under
+  // three flashes in any second.
+  const brightness = (t: number) => {
+    if (t < 45) return t / 45;
+    if (t < 115) return 1 - ((t - 45) / 70) * 0.68;
+    if (t < 160) return 0.32 + ((t - 115) / 45) * 0.6;
+    const fade = (t - 160) / (STRIKE_MS - 160);
+    return fade >= 1 ? 0 : 0.92 * Math.pow(1 - fade, 2.2);
+  };
+
+  // Midpoint displacement: every pass bends each segment sideways by a random
+  // amount that halves each time, which gives lightning its jagged look.
+  const jagged = (from: Point, to: Point, roughness: number, passes: number) => {
+    let points = [from, to];
+    let spread = roughness;
+    for (let pass = 0; pass < passes; pass++) {
+      const next: Point[] = [points[0]];
+      for (let i = 1; i < points.length; i++) {
+        const a = points[i - 1];
+        const b = points[i];
+        const length = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+        const offset = (Math.random() - 0.5) * spread;
+        next.push({ x: (a.x + b.x) / 2 - ((b.y - a.y) / length) * offset, y: (a.y + b.y) / 2 + ((b.x - a.x) / length) * offset }, b);
+      }
+      points = next;
+      spread /= 2;
+    }
+    return points;
+  };
+
+  const startLightning = (card: HTMLElement, sky: HTMLCanvasElement, context: CanvasRenderingContext2D) => {
+    const lit = card.querySelector<HTMLElement>("[data-express-lit]");
+    const flash = card.querySelector<HTMLElement>("[data-express-flash]");
+    const storm = card.querySelector<HTMLElement>("[data-express-storm]");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let width = 0;
+    let height = 0;
+    let channels: Channel[] = [];
+    let onScreen = false;
+    let frame = 0;
+    let timer = 0;
+    let began = 0;
+
+    const size = () => {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = sky.clientWidth;
+      height = sky.clientHeight;
+      sky.width = Math.round(width * ratio);
+      sky.height = Math.round(height * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    };
+
+    const newBolt = () => {
+      const trunk = jagged({ x: width * (0.58 + Math.random() * 0.2), y: -height * 0.04 }, { x: width * (0.22 + Math.random() * 0.2), y: height * 0.94 }, height * 0.4, 6);
+      // Split the trunk so it tapers toward the tip, like a real channel.
+      const half = Math.floor(trunk.length / 2);
+      const late = Math.floor(trunk.length * 0.8);
+      channels = [{ points: trunk.slice(0, half + 1), weight: 1 }, { points: trunk.slice(half, late + 1), weight: 0.85 }, { points: trunk.slice(late), weight: 0.65 }];
+      const forks = 2 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < forks; i++) {
+        const at = 8 + Math.floor(Math.random() * trunk.length * 0.55);
+        const origin = trunk[at];
+        const ahead = trunk[Math.min(at + 8, trunk.length - 1)];
+        const turn = (Math.random() < 0.5 ? -1 : 1) * (0.35 + Math.random() * 0.5);
+        const angle = Math.atan2(ahead.y - origin.y, ahead.x - origin.x) + turn;
+        const reach = height * (0.16 + Math.random() * 0.26);
+        channels.push({ points: jagged(origin, { x: origin.x + Math.cos(angle) * reach, y: origin.y + Math.sin(angle) * reach }, reach * 0.5, 4), weight: 0.4 });
+      }
+    };
+
+    const light = (level: number) => {
+      context.clearRect(0, 0, width, height);
+      if (level > 0.01) {
+        context.globalCompositeOperation = "lighter";
+        context.lineCap = "round";
+        context.lineJoin = "round";
+        const scale = width < 420 ? 0.85 : 1.25;
+        for (const stroke of STROKES) {
+          for (const channel of channels) {
+            context.beginPath();
+            context.moveTo(channel.points[0].x, channel.points[0].y);
+            for (let i = 1; i < channel.points.length; i++) context.lineTo(channel.points[i].x, channel.points[i].y);
+            context.lineWidth = stroke.width * scale * channel.weight;
+            context.strokeStyle = `rgba(${stroke.rgb}, ${stroke.alpha * Math.min(1, channel.weight + 0.2) * level})`;
+            context.stroke();
+          }
+        }
+        context.globalCompositeOperation = "source-over";
+      }
+      const value = level.toFixed(3);
+      if (lit) lit.style.opacity = value;
+      if (flash) flash.style.opacity = value;
+      if (storm) storm.style.opacity = (level * 0.75).toFixed(3);
+    };
+
+    const paused = () => reduced.matches || card.dataset.motionPaused === "true";
+    const running = () => onScreen && !document.hidden && !paused();
+
+    const stop = () => {
+      window.clearTimeout(timer);
+      window.cancelAnimationFrame(frame);
+      timer = 0;
+      frame = 0;
+    };
+
+    const step = (now: number) => {
+      const t = now - began;
+      light(t < STRIKE_MS ? brightness(t) : 0);
+      if (t < STRIKE_MS) {
+        frame = window.requestAnimationFrame(step);
+      } else {
+        frame = 0;
+        queue(1600 + Math.random() * 1800);
+      }
+    };
+
+    const strike = () => {
+      timer = 0;
+      if (!running()) return;
+      newBolt();
+      began = performance.now();
+      frame = window.requestAnimationFrame(step);
+    };
+
+    function queue(delay: number) {
+      window.clearTimeout(timer);
+      timer = running() ? window.setTimeout(strike, delay) : 0;
+    }
+
+    // Paused or reduced motion: keep one still bolt so the graphic is complete.
+    const still = () => {
+      newBolt();
+      light(0.7);
+    };
+
+    const sync = () => {
+      if (running()) {
+        if (!timer && !frame) queue(350);
+      } else {
+        stop();
+        if (paused() && width) still();
+      }
+    };
+
+    size();
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => {
+        size();
+        if (!frame) paused() ? still() : light(0);
+      }).observe(sky);
+    }
     new IntersectionObserver(([entry]) => {
-      expressCard.toggleAttribute("data-live", entry.isIntersecting);
-    }, { rootMargin: "80px 0px" }).observe(expressCard);
-  }
+      onScreen = entry.isIntersecting;
+      card.toggleAttribute("data-live", onScreen);
+      sync();
+    }, { rootMargin: "80px 0px" }).observe(card);
+    new MutationObserver(sync).observe(card, { attributes: true, attributeFilter: ["data-motion-paused"] });
+    reduced.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+  };
+
+  const expressCard = document.querySelector<HTMLElement>("[data-express-card]");
+  const expressSky = expressCard?.querySelector<HTMLCanvasElement>("[data-express-sky]");
+  const expressContext = expressSky?.getContext("2d");
+  if (expressCard && expressSky && expressContext && "IntersectionObserver" in window) startLightning(expressCard, expressSky, expressContext);
 
   document.querySelectorAll<HTMLAnchorElement>("[data-content-plan]").forEach((link) => {
     link.addEventListener("click", () => {
@@ -137,32 +312,31 @@ const Inclusions = compact ? "details" : "div";
   .content-express-card__action a svg { width: 18px; height: 18px; fill: currentColor; }
   .content-express-card__action a:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -12px rgba(204,255,89,.8); }
   .content-express-card__action a:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
-  .express-visual { grid-area: visual; position: relative; display: grid; place-items: center; min-height: 230px; }
-  .express-visual__hours { position: relative; margin: 0; color: transparent; font-size: clamp(120px, 13vw, 190px); font-weight: 800; line-height: .8; letter-spacing: -.06em; -webkit-text-stroke: 2px rgba(204,255,89,.9); }
-  .express-visual__hours span { font-size: .42em; letter-spacing: 0; -webkit-text-stroke-width: 1.5px; }
-  .express-visual__flash { position: absolute; inset: -20%; background: radial-gradient(closest-side at 55% 50%, rgba(204,255,89,.28), transparent); opacity: 0; will-change: opacity; }
-  .express-bolts { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .express-bolt { opacity: 0; will-change: opacity; }
-  .express-bolt--a { opacity: 1; }
-  .express-bolt path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .express-bolt__glow { stroke: rgba(176,107,255,.55); stroke-width: 12; }
-  .express-bolt__core { stroke: #f4ffd6; stroke-width: 3.5; }
+  .content-express-card__storm { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 46% 70% at 80% 45%, rgba(214,196,255,.3), transparent 75%); opacity: 0; pointer-events: none; will-change: opacity; }
+  .express-motion { position: absolute; top: 20px; right: 20px; z-index: 3; }
+  .express-visual { grid-area: visual; position: relative; z-index: 1; display: grid; place-items: center; min-height: 260px; }
+  .express-visual__glow { position: absolute; inset: -10%; background: radial-gradient(closest-side, rgba(146,57,255,.42), rgba(146,57,255,.12) 55%, transparent); opacity: .7; will-change: transform, opacity; }
+  .express-visual__flash { position: absolute; inset: -24%; background: radial-gradient(closest-side at 52% 50%, rgba(236,228,255,.32), rgba(204,255,89,.1) 45%, transparent); opacity: 0; will-change: opacity; }
+  .express-visual__hours { position: relative; display: grid; margin: 0; font-size: clamp(120px, 13vw, 190px); font-weight: 800; line-height: .8; letter-spacing: -.06em; }
+  .express-visual__hours > span { grid-area: 1 / 1; }
+  .express-visual__hours small { font-size: .42em; letter-spacing: 0; }
+  .express-hours__line { color: transparent; -webkit-text-stroke: 2px rgba(204,255,89,.9); }
+  .express-hours__lit { color: transparent; -webkit-text-stroke: 2.5px #f7ffe0; filter: drop-shadow(0 0 5px rgba(204,255,89,.85)) drop-shadow(0 0 20px rgba(170,120,255,.7)); opacity: 0; will-change: opacity; }
+  .express-visual__hours small, .express-hours__line small { -webkit-text-stroke-width: 1.5px; }
+  .express-sky { position: absolute; top: -42%; left: -12%; width: 124%; height: 158%; pointer-events: none; }
   .express-current { position: absolute; top: 0; left: 0; width: 100%; height: 12px; overflow: visible; }
-  .express-current path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-  .express-current__base { stroke: rgba(204,255,89,.22); stroke-width: 1.5; }
-  .express-current__spark { stroke: var(--lime); stroke-width: 2.5; stroke-dasharray: 90 910; stroke-dashoffset: 1000; }
-  .content-express-card[data-live] .express-bolt--a { animation: express-bolt-a 1.1s steps(1, end) infinite; }
-  .content-express-card[data-live] .express-bolt--b { animation: express-bolt-b 1.1s steps(1, end) infinite; }
-  .content-express-card[data-live] .express-bolt--c { animation: express-bolt-c 1.1s steps(1, end) infinite; }
-  .content-express-card[data-live] .express-visual__flash { animation: express-flash 3.3s ease-out infinite; }
-  .content-express-card[data-live] .express-current__spark { animation: express-current 2.4s linear infinite; }
-  @keyframes express-bolt-a { 0% { opacity: 1; } 8% { opacity: 0; } 12% { opacity: 1; } 30% { opacity: 0; } 100% { opacity: 0; } }
-  @keyframes express-bolt-b { 0% { opacity: 0; } 34% { opacity: 1; } 44% { opacity: 0; } 48% { opacity: 1; } 64% { opacity: 0; } 100% { opacity: 0; } }
-  @keyframes express-bolt-c { 0% { opacity: 0; } 68% { opacity: 1; } 78% { opacity: .35; } 82% { opacity: 1; } 96% { opacity: 0; } 100% { opacity: 0; } }
-  @keyframes express-flash { 0%, 100% { opacity: 0; } 3% { opacity: 1; } 18% { opacity: 0; } 36% { opacity: .55; } 48% { opacity: 0; } }
+  .express-current path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+  .express-current__base { stroke: rgba(204,255,89,.2); stroke-width: 1.5; }
+  .express-current__trail { stroke: rgba(204,255,89,.32); stroke-width: 4; stroke-dasharray: 240 760; stroke-dashoffset: 1150; }
+  .express-current__spark { stroke: #f4ffd6; stroke-width: 2.2; stroke-dasharray: 90 910; stroke-dashoffset: 1000; }
+  .content-express-card[data-live]:not([data-motion-paused="true"]) .express-visual__glow { animation: express-breathe 7s ease-in-out infinite alternate; }
+  .content-express-card[data-live]:not([data-motion-paused="true"]) .express-current__spark { animation: express-current 3.6s linear infinite; }
+  .content-express-card[data-live]:not([data-motion-paused="true"]) .express-current__trail { animation: express-current-trail 3.6s linear infinite; }
+  @keyframes express-breathe { from { opacity: .55; transform: scale(.92); } to { opacity: .95; transform: scale(1.06); } }
   @keyframes express-current { to { stroke-dashoffset: 0; } }
+  @keyframes express-current-trail { to { stroke-dashoffset: 150; } }
   @keyframes content-halo { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
   @media (max-width: 900px) { .content-packages { width: min(calc(100% - 32px),560px); padding: 12px 0 64px; } .content-packages__heading { margin-bottom: 42px; } .content-packages__grid { grid-template-columns: 1fr; gap: 30px; } .content-plan { padding: 28px; } .content-plan__top { min-height: 26px; flex-wrap: nowrap; } h3 { font-size: 29px; } .content-plan__description { min-height: 0; } .content-plan__price > strong { font-size: 53px; } }
-  @media (max-width: 900px) { .content-express-card { grid-template-columns: 1fr; grid-template-areas: "visual" "copy" "action"; gap: 22px; margin-top: 34px; padding: 26px 22px 28px; } .express-visual { min-height: 150px; } .express-visual__hours { font-size: 128px; } .content-express-card h3 { font-size: 34px; } .content-express-card__action a { width: 100%; justify-content: center; } }
-  @media (prefers-reduced-motion: reduce) { .content-plan--featured::before { animation: none; opacity: .75; } .content-plan__cta { transition: none; } .content-express-card[data-live] .express-bolt, .content-express-card[data-live] .express-visual__flash, .content-express-card[data-live] .express-current__spark { animation: none; } .content-express-card__action a { transition: none; } }
+  @media (max-width: 900px) { .content-express-card { grid-template-columns: 1fr; grid-template-areas: "visual" "copy" "action"; gap: 22px; margin-top: 34px; padding: 26px 22px 28px; } .express-visual { min-height: 170px; } .express-sky { top: -16%; height: 132%; } .express-visual__hours { font-size: 128px; } .content-express-card__storm { background: radial-gradient(ellipse 70% 38% at 50% 16%, rgba(214,196,255,.34), transparent 75%); } .content-express-card h3 { font-size: 34px; } .content-express-card__action a { width: 100%; justify-content: center; } }
+  @media (prefers-reduced-motion: reduce) { .content-plan--featured::before { animation: none; opacity: .75; } .content-plan__cta { transition: none; } .content-express-card[data-live] .express-visual__glow, .content-express-card[data-live] .express-current__spark, .content-express-card[data-live] .express-current__trail { animation: none; } .content-express-card__action a { transition: none; } }
 </style>
