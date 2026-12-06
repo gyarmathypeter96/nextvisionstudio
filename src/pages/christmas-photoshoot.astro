@@ -202,6 +202,11 @@ const whatsappQuestion = whatsapp + "?text=" + encodeURIComponent("Hi! I have a 
               <label class="email-field">Email<input name="customer_email" type="email" autocomplete="email" required maxlength="254"></label>
             </div>
             <p class="field-help">We use your details to manage your booking. <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a>.</p>
+            <!-- Shown only to visitors who have not answered the cookie card yet. -->
+            <label class="measure-optin" data-measure-optin hidden>
+              <input type="checkbox" data-measure-optin-input>
+              <span>Optional: let us measure this booking with Google and Meta, so we know which ads work. Same as “Allow” on the cookie card.</span>
+            </label>
             <button type="submit" class="button reserve">Confirm booking</button>
           </fieldset>
           <p id="status" role="status" aria-live="polite">Loading availability…</p>
@@ -254,7 +259,7 @@ const whatsappQuestion = whatsapp + "?text=" + encodeURIComponent("Hi! I have a 
     <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-prev aria-label="Previous photo">‹</button>
     <button type="button" class="lightbox-nav lightbox-next" data-lightbox-next aria-label="Next photo">›</button>
   </dialog>
-  <CookieConsent variant="slim" />
+  <CookieConsent variant="card" />
   <script src="../scripts/christmas-booking.ts"></script>
   <script src="../scripts/christmas-lightbox.ts"></script>
   <script src="../scripts/christmas-mobile-bar.ts"></script>
