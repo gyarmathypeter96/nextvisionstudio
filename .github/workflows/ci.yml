@@ -43,6 +43,8 @@ jobs:
           node-version: 24.18.0
           cache: npm
       - run: npm ci
+      - name: Verify release metadata
+        run: node -e "const m=require('./release-manifest.json'); if(!m.production?.source_commit || !m.build?.lockfiles?.length) process.exit(1)"
       - run: npm run build
       - run: npm run check:performance
       - uses: actions/upload-artifact@v4
