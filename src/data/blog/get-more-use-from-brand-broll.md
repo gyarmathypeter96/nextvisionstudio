@@ -25,6 +25,11 @@ One wide view can orient a viewer. A middle distance can connect a person to the
 
 Think about vertical and horizontal use before deciding how much can be reused. A face on the far edge of a wide image may disappear on a vertical crop. Some moments are worth recording in both framings. Keep simple notes so future editors can work from the right file.
 
+<figure>
+  <img src="/images/blog-december/framing-a-ventilation-detail-bts.webp" alt="A camera screen framing a close-up of an open ventilation unit" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption>Behind the scenes of a ventilation shoot. File the close-up under “open ventilation unit” and pair it with a wider shot that shows where the unit sits.</figcaption>
+</figure>
+
 ## Agree what you are buying
 
 A main edit, a set of selected reusable clips and all raw footage are separate requests. Ask what is included and which material your team may reuse for future work. Be specific about confidential or internal scenes. A library for the sales team can be useful with less material if the clips are well chosen and approved.
