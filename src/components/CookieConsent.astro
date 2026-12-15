@@ -75,6 +75,16 @@ const slim = variant === "slim";
     if (banner.dataset.ready === "true") return;
     banner.dataset.ready = "true";
 
+    if (typeof ResizeObserver === "function" && !banner.classList.contains("cookie-consent--slim")) {
+      const updateBannerInset = () => {
+        const bottom = parseFloat(getComputedStyle(banner).bottom) || 0;
+        const inset = banner.hidden ? 0 : banner.offsetHeight + bottom;
+        document.documentElement.style.setProperty("--cookie-banner-inset", `${inset}px`);
+      };
+      updateBannerInset();
+      new ResizeObserver(updateBannerInset).observe(banner, { box: "border-box" });
+    }
+
     const saveChoice = (granted) => {
       const wasGranted = readCookieConsent() === "granted";
       banner.dataset.choiceMade = "true";

@@ -60,5 +60,5 @@ body.orbit-service.orbit-service .service-enquiry__intro{margin-top:0}
 /* Button links use dark text on their light surface. */
 body.orbit-service.orbit-service a:is(.sf-button,.sf-final__button,.sf-sticky-cta,.service-cta,.content-plan__cta){color:#111!important;text-decoration:none!important}
 @media(max-width:850px){
-  body.orbit-service.orbit-service .sf-sticky-cta{right:22px;left:22px;bottom:calc(88px + env(safe-area-inset-bottom));max-width:none;min-height:48px;justify-content:center;font-size:12px;line-height:1.4;padding:13px 16px;transform:none;text-align:center}
+  body.orbit-service.orbit-service .sf-sticky-cta{right:22px;left:22px;bottom:max(calc(88px + env(safe-area-inset-bottom)),calc(var(--cookie-banner-inset, 0px) + 12px));max-width:none;min-height:48px;justify-content:center;font-size:12px;line-height:1.4;padding:13px 16px;transform:none;text-align:center}
 }

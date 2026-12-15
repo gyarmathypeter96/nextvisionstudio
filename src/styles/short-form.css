@@ -767,6 +767,8 @@
   text-transform: uppercase;
 }
 
+.sf-sticky-cta[hidden] { display: none; }
+
 @media (max-width: 960px) {
   .sf-hero__grid {
     grid-template-areas: "copy" "media" "action";
