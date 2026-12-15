@@ -53,15 +53,23 @@ const serviceSchema = {
   <ServiceResources />
   <ShortFormFinalCTA />
 
-  <a class="sf-sticky-cta sf-track-booking" href="#free-consultation">
-    Get a Free Consultation
+  <a class="sf-sticky-cta" href="#service-enquiry-form" data-cta-placement="short-form-sticky">
+    Get a short-form video quote
   </a>
 </main>
 
 <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
 
 <script>
-  const initialiseShortFormTracking = () => {
+  const initialiseShortFormActions = () => {
+    const quoteButton = document.querySelector<HTMLElement>(".sf-sticky-cta");
+    const quotePanel = document.getElementById("service-enquiry-form");
+    if (quoteButton && quotePanel && !quoteButton.dataset.ready && "IntersectionObserver" in window) {
+      quoteButton.dataset.ready = "true";
+      new IntersectionObserver(([entry]) => {
+        quoteButton.hidden = entry.isIntersecting;
+      }, { rootMargin: "0px 0px -30% 0px" }).observe(quotePanel);
+    }
     document.querySelectorAll<HTMLElement>(".sf-track-booking").forEach((link) => {
       if (link.dataset.tracked === "true") return;
       link.dataset.tracked = "true";
@@ -74,17 +82,13 @@ const serviceSchema = {
         (window as any).dataLayer?.push({
           event: "strategy_call_click",
           page_location: window.location.href,
-          cta_placement: link.classList.contains("sf-sticky-cta")
-            ? "short-form-sticky"
-            : link.closest(".sf-final")
-              ? "short-form-final"
-              : "short-form-hero",
+          cta_placement: link.closest(".sf-final") ? "short-form-final" : "short-form-hero",
         });
       });
     });
   };
-  initialiseShortFormTracking();
-  document.addEventListener("astro:page-load", initialiseShortFormTracking);
+  initialiseShortFormActions();
+  document.addEventListener("astro:page-load", initialiseShortFormActions);
 </script>
 
 <style>.sf-hero-showreel { padding:40px 24px 70px; background:#111; } .sf-hero-showreel video { display:block; width:min(100%,1000px); height:auto; margin:auto; border-radius:20px; }</style>
