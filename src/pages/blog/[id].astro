@@ -127,6 +127,9 @@ const articleSchema = {
   .article-content :global(h3) { margin: 38px 0 16px; color: #fff; font-size: 25px; letter-spacing: -.035em; }
   .article-content :global(ul), .article-content :global(ol) { display: grid; margin: 0 0 28px; padding-left: 24px; gap: 8px; }
   .article-content :global(a) { color: #cfeaff; text-underline-offset: 3px; }
+  .article-content :global(figure) { margin: 32px 0; }
+  .article-content :global(figure img) { display: block; max-width: 100%; height: auto; border-radius: 14px; }
+  .article-content :global(figcaption) { margin-top: 10px; color: rgba(255,255,255,.65); font-size: 13px; line-height: 1.5; }
   .article-content :global(blockquote) { margin: 34px 0; padding: 24px 27px; border-left: 3px solid #9bd2ff; border-radius: 0 18px 18px 0; background: rgba(155,210,255,.07); }
   .article-content :global(blockquote p) { margin: 0; color: #fff; font-size: 21px; font-weight: 750; line-height: 1.45; }
   .article-content :global(p:last-child a) { display: inline-flex; min-height: 54px; padding: 0 24px; align-items: center; border: 1px solid rgba(207,234,255,.4); border-radius: 999px; background: rgba(155,210,255,.1); color: #fff; font-size: 12px; font-weight: 900; letter-spacing: .07em; text-decoration: none; text-transform: uppercase; }

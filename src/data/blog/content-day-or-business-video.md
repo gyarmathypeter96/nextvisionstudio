@@ -3,7 +3,7 @@ title: "Content Day or Business Video: Which Does Your Business Need?"
 metaTitle: "Content Day or Business Video? | Dublin Buyer’s Guide"
 description: "Choose a content day for short social videos or a business film for your website. See what to agree before filming, with original NextVision project examples."
 pubDate: 2026-10-18
-updatedDate: 2026-10-25
+updatedDate: 2026-12-15
 author: "Peter Gyarmathy"
 category: "Buying video"
 readingTime: "5 min read"
@@ -29,6 +29,11 @@ A Content Day is a planned filming session that creates footage for several agre
 Before filming, choose the subjects and prepare talking points. Decide whether each video needs a person speaking, a demonstration, product footage or a combination. A quiet interview room and a busy customer area may need to be filmed at different times.
 
 The [Leroy’s Barking World project](/case-studies/leroys-barking-world-social-content/) shows how scripts and a shot plan supported funny, educational videos alongside the owner’s own phone content. It is an example of the approach, not a fixed video quantity promised for every shoot.
+
+<figure>
+  <img src="/images/blog-december/dog-grooming-shoot-bts.webp" alt="A dog on a grooming table during the Leroy’s Barking World shoot" width="440" height="550" loading="lazy" decoding="async">
+  <figcaption>Behind the scenes at Leroy’s Barking World. A closer shot of the grooming gives a short explanation a visible action to cut to.</figcaption>
+</figure>
 
 ## When is a Business Video the better starting point?
 
