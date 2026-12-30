@@ -1,0 +1,155 @@
+---
+import { GOOGLE_RATING } from "../config/site";
+
+const reviewListUrl = "https://www.google.com/search?q=NextVision+Studio+Dublin+reviews&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95c7qAYQZcv57HtCXWyuPYGIR59E6TKie8eCQkdgWPM-48jyBWHV4GS0AZE_H2WIkow9J22pQ%3D";
+
+// Excerpts from the public Google Business Profile, checked 30 December 2026.
+const reviews = [
+  { name: "nikola chmura", stars: 5, excerpt: "turned around on the same day!" },
+  { name: "Micaela Pazos", stars: 5, excerpt: "We would definitely hire again!!" },
+  { name: "Judit Morales", stars: 5, excerpt: "He made everything easy, from booking to delivery." },
+  { name: "András Kónya", stars: 5, excerpt: "did a professional job." },
+];
+---
+
+<section class="home-reviews section-pad" id="google-reviews" aria-labelledby="google-reviews-title">
+  <div class="reviews-heading">
+    <div>
+      <h2 id="google-reviews-title">What clients say</h2>
+      <p class="reviews-rating">
+        <strong>{GOOGLE_RATING.value}</strong>
+        <span class="review-stars" aria-hidden="true">★★★★★</span>
+        <span>on Google · {GOOGLE_RATING.count} reviews</span>
+      </p>
+    </div>
+    <a class="reviews-link" href={reviewListUrl} target="_blank" rel="noopener">
+      Read reviews on Google <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+  <div class="reviews-grid">
+    {reviews.map(review => (
+      <figure class="review">
+        <span class="review-stars" role="img" aria-label={`${review.stars} out of 5 stars`}>
+          {"★".repeat(review.stars)}<span class="review-stars-empty">{"☆".repeat(5 - review.stars)}</span>
+        </span>
+        <blockquote cite={reviewListUrl}><p>“{review.excerpt}”</p></blockquote>
+        <figcaption>{review.name}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<style>
+  .home-reviews {
+    padding-block: 0 clamp(58px, 7vw, 108px);
+    color: var(--white);
+  }
+
+  .reviews-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 18px 24px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .reviews-heading h2 {
+    margin: 0 0 12px;
+    font: 700 clamp(30px, 3.8vw, 54px)/1.08 var(--body);
+    letter-spacing: -.035em;
+  }
+
+  .reviews-rating {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 9px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .reviews-rating strong {
+    color: var(--white);
+    font-size: 16px;
+  }
+
+  .reviews-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid #67646b;
+    border-radius: 999px;
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .reviews-link:hover {
+    border-color: var(--white);
+    background: #222126;
+  }
+
+  .reviews-link:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 4px;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid #2b292e;
+    border-radius: 18px;
+    background: #2b292e;
+  }
+
+  .review {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 12px;
+    margin: 0;
+    padding: clamp(16px, 2.4vw, 32px);
+    background: #131214;
+  }
+
+  .review-stars {
+    color: var(--orange);
+    font: 15px/1.2 Arial, sans-serif;
+    letter-spacing: .1em;
+    white-space: nowrap;
+  }
+
+  .review-stars-empty {
+    color: var(--muted);
+  }
+
+  .review blockquote,
+  .review blockquote p {
+    margin: 0;
+    font-size: clamp(14px, 1.15vw, 17px);
+    line-height: 1.55;
+  }
+
+  .review figcaption {
+    margin-top: auto;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  @media (max-width: 760px) {
+    .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 360px) {
+    .reviews-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
