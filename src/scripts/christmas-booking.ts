@@ -12,6 +12,8 @@ const details = document.querySelector<HTMLFieldSetElement>("#details")!;
 const statusLine = document.querySelector<HTMLParagraphElement>("#status")!;
 const retry = document.querySelector<HTMLButtonElement>("#retry")!;
 const confirmation = document.querySelector<HTMLDivElement>("#confirmation")!;
+const measureOptin = document.querySelector<HTMLLabelElement>("[data-measure-optin]");
+const measureOptinInput = document.querySelector<HTMLInputElement>("[data-measure-optin-input]");
 const dateFormat = new Intl.DateTimeFormat("en-IE", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Dublin" });
 const chipDayFormat = new Intl.DateTimeFormat("en-IE", { weekday: "short", timeZone: "Europe/Dublin" });
 const chipDateFormat = new Intl.DateTimeFormat("en-IE", { day: "numeric", month: "short", timeZone: "Europe/Dublin" });
@@ -20,6 +22,52 @@ const timeFormat = new Intl.DateTimeFormat("en-IE", { hour: "2-digit", minute: "
 let days: BookingDay[] = [];
 let loading = false;
 let submitting = false;
+
+// The tick box is only for visitors who have not answered the cookie card.
+// Anyone who chose either way already has their answer respected.
+function cookieChoice() {
+  try {
+    return window.localStorage.getItem("nvs-cookie-consent");
+  } catch {
+    return "blocked";
+  }
+}
+
+// Set when the visitor ticks the box here, so it stays on screen, ticked,
+// instead of vanishing the moment their answer is saved.
+let optedInHere = false;
+
+function syncMeasureOptin() {
+  if (!measureOptin || !measureOptinInput) return;
+  if (optedInHere) return;
+  const undecided = cookieChoice() === null && !(window as Window & { nvsTrackingExcluded?: boolean }).nvsTrackingExcluded;
+  measureOptin.hidden = !undecided;
+  if (!undecided) measureOptinInput.checked = false;
+}
+
+document.addEventListener("nvs:consent-change", syncMeasureOptin);
+
+// The cookie card never sits on top of the booking form: it is tucked away
+// while the form is on screen (the tick box asks the same question there) and
+// comes back once the visitor scrolls away. Tucking is not an answer.
+const cookieCard = document.querySelector<HTMLElement>("[data-cookie-consent]");
+const bookingPanel = document.querySelector<HTMLElement>("[data-christmas-booking]");
+if (cookieCard && bookingPanel && "IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    cookieCard.toggleAttribute("data-tucked", entry.isIntersecting);
+    document.dispatchEvent(new CustomEvent("nvs:cookie-card-moved"));
+  }).observe(bookingPanel);
+}
+
+// Ticking the box records the same choice as "Allow" on the cookie card, so
+// the tags load in time to count the booking that follows.
+measureOptinInput?.addEventListener("change", () => {
+  if (!measureOptinInput.checked) return;
+  optedInHere = true;
+  measureOptinInput.disabled = true;
+  const setConsent = (window as Window & { nvsSetCookieConsent?: (granted: boolean) => void }).nvsSetCookieConsent;
+  setConsent?.(true);
+});
 
 function dateLabel(day: string) {
   return dateFormat.format(new Date(day + "T12:00:00Z"));
@@ -88,6 +136,7 @@ function syncDetails() {
   const selected = times.querySelector<HTMLInputElement>("input:checked");
   details.hidden = !selected;
   details.disabled = !selected;
+  syncMeasureOptin();
 }
 
 function renderTimes(keep = "") {
