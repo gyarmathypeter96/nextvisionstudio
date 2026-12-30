@@ -28,5 +28,14 @@
     "@astrojs/check": "^0.9.12",
     "esbuild": "^0.28.1",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "svgo": {
+      "css-what": "^8.1.0",
+      "css-select": {
+        ".": "^7.0.0",
+        "domutils": "^4.1.2"
+      }
+    }
   }
 }
